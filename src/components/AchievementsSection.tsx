@@ -53,6 +53,16 @@ export const AchievementsSection: React.FC = () => {
     }
   }, [customItems]);
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveDocId(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   const allItems = [...customItems, ...t.achievements.items];
   const filteredItems = allItems.filter((it) => (filter === 'Semua' ? true : it.category === filter));
   const docItems = allItems.filter((it) => Boolean(it.certificateImage));
@@ -117,7 +127,10 @@ export const AchievementsSection: React.FC = () => {
   };
 
   return (
-    <section id="achievements" className="py-16 lg:py-24 bg-white border-y border-slate-200/80">
+    <section
+      id="certificates"
+      className="py-16 lg:py-24 bg-white dark:bg-[#1B1E1B] border-b border-[#E9E2D5] dark:border-[#2A2F2A] transition-colors duration-300"
+    >
       <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -129,31 +142,31 @@ export const AchievementsSection: React.FC = () => {
           {/* Header */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl space-y-3">
-              <div className="text-xs font-mono text-blue-700 font-medium">
+              <div className="text-xs font-mono text-[#315B4D] dark:text-[#A9BBAA] font-medium">
                 {t.achievements.kicker}
               </div>
               <h2
-                className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-slate-950 leading-tight"
+                className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#252522] dark:text-[#F8F6EF] leading-tight"
                 style={{ textWrap: 'balance' }}
               >
                 {t.achievements.title}
               </h2>
-              <p className="text-base text-slate-600 leading-relaxed">
+              <p className="text-base text-[#5A5852] dark:text-[#B2B5AE] leading-relaxed">
                 {t.achievements.subtitle}
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <div className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg">
+              <div className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#F2EDE3] dark:bg-[#222622] rounded-lg">
                 {(['Semua', 'Sertifikat', 'Akademik', 'Non-Akademik'] as const).map((tab) => (
                   <button
                     key={tab}
                     type="button"
                     onClick={() => setFilter(tab)}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                    className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 tabular-nums ${
                       filter === tab
-                        ? 'bg-white text-slate-950 shadow-2xs font-semibold'
-                        : 'text-slate-600 hover:text-slate-950'
+                        ? 'bg-white dark:bg-[#141614] text-[#252522] dark:text-[#F8F6EF] shadow-2xs font-semibold'
+                        : 'text-[#5A5852] dark:text-[#B2B5AE] hover:text-[#252522] dark:hover:text-[#F8F6EF]'
                     }`}
                   >
                     {tabLabel(tab)} ({counts[tab]})
@@ -164,7 +177,7 @@ export const AchievementsSection: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsAdding(!isAdding)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-slate-950 hover:bg-blue-700 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#F8F6EF] dark:text-[#141614] bg-[#315B4D] dark:bg-[#A9BBAA] hover:bg-[#25473C] dark:hover:bg-[#BFCFBF] rounded-lg transition-colors whitespace-nowrap shrink-0"
               >
                 <Edit3 className="w-3.5 h-3.5" />
                 <span>{isAdding ? t.achievements.closeFormBtn : t.achievements.addBtn}</span>
@@ -173,12 +186,14 @@ export const AchievementsSection: React.FC = () => {
           </div>
 
           {/* Highlight Summary Bar */}
-          <div className="bg-[#FAFAF9] rounded-2xl border border-slate-200/90 p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div className="bg-[#F8F6EF] dark:bg-[#222622] rounded-2xl border border-[#E9E2D5] dark:border-[#2A2F2A] p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-3 gap-6">
             {t.achievements.summaryHighlights.map((hl, idx) => (
               <div key={idx} className="space-y-1">
-                <div className="text-xs font-mono text-blue-700">{hl.kicker}</div>
-                <div className="text-sm font-bold text-slate-950 tabular-nums">{hl.title}</div>
-                <div className="text-xs text-slate-500">{hl.subtitle}</div>
+                <div className="text-xs font-mono text-[#315B4D] dark:text-[#A9BBAA]">{hl.kicker}</div>
+                <div className="text-sm font-bold text-[#252522] dark:text-[#F8F6EF] tabular-nums">
+                  {hl.title}
+                </div>
+                <div className="text-xs text-[#5A5852] dark:text-[#B2B5AE]">{hl.subtitle}</div>
               </div>
             ))}
           </div>
@@ -187,15 +202,17 @@ export const AchievementsSection: React.FC = () => {
           {isAdding && (
             <form
               onSubmit={handleAdd}
-              className="bg-[#FAFAF9] rounded-2xl border border-slate-200 p-6 space-y-4 text-xs sm:text-sm"
+              className="bg-[#F8F6EF] dark:bg-[#222622] rounded-2xl border border-[#E9E2D5] dark:border-[#2A2F2A] p-6 space-y-4 text-xs sm:text-sm"
             >
-              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-                <span className="font-bold text-slate-950">{t.achievements.formTitle}</span>
+              <div className="flex items-center justify-between border-b border-[#E9E2D5] dark:border-[#2A2F2A] pb-3">
+                <span className="font-bold text-[#252522] dark:text-[#F8F6EF]">
+                  {t.achievements.formTitle}
+                </span>
                 {customItems.length > 0 && (
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-slate-900"
+                    className="inline-flex items-center gap-1 text-xs text-[#5A5852] dark:text-[#B2B5AE] hover:text-[#252522] dark:hover:text-[#F8F6EF]"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>{t.achievements.resetBtn}</span>
@@ -210,7 +227,7 @@ export const AchievementsSection: React.FC = () => {
                   placeholder={t.achievements.titlePlaceholder}
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="px-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-hidden focus:border-blue-700"
+                  className="px-3 py-2 bg-white dark:bg-[#141614] border border-[#E9E2D5] dark:border-[#2A2F2A] rounded-lg text-[#252522] dark:text-[#F8F6EF] focus:outline-hidden focus:border-[#315B4D] dark:focus:border-[#A9BBAA]"
                 />
                 <input
                   type="text"
@@ -218,19 +235,19 @@ export const AchievementsSection: React.FC = () => {
                   placeholder={t.achievements.issuerPlaceholder}
                   value={issuer}
                   onChange={(e) => setIssuer(e.target.value)}
-                  className="px-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-hidden focus:border-blue-700"
+                  className="px-3 py-2 bg-white dark:bg-[#141614] border border-[#E9E2D5] dark:border-[#2A2F2A] rounded-lg text-[#252522] dark:text-[#F8F6EF] focus:outline-hidden focus:border-[#315B4D] dark:focus:border-[#A9BBAA]"
                 />
                 <input
                   type="text"
                   placeholder={t.achievements.yearPlaceholder}
                   value={year}
                   onChange={(e) => setYear(e.target.value)}
-                  className="px-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-hidden focus:border-blue-700"
+                  className="px-3 py-2 bg-white dark:bg-[#141614] border border-[#E9E2D5] dark:border-[#2A2F2A] rounded-lg text-[#252522] dark:text-[#F8F6EF] focus:outline-hidden focus:border-[#315B4D] dark:focus:border-[#A9BBAA]"
                 />
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value as AchievementItem['category'])}
-                  className="px-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-hidden focus:border-blue-700"
+                  className="px-3 py-2 bg-white dark:bg-[#141614] border border-[#E9E2D5] dark:border-[#2A2F2A] rounded-lg text-[#252522] dark:text-[#F8F6EF] focus:outline-hidden focus:border-[#315B4D] dark:focus:border-[#A9BBAA]"
                 >
                   <option value="Sertifikat">{t.achievements.categoryLabels.Sertifikat}</option>
                   <option value="Akademik">{t.achievements.categoryLabels.Akademik}</option>
@@ -242,19 +259,19 @@ export const AchievementsSection: React.FC = () => {
                 placeholder={t.achievements.credPlaceholder}
                 value={credentialNumber}
                 onChange={(e) => setCredentialNumber(e.target.value)}
-                className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-hidden focus:border-blue-700"
+                className="w-full px-3 py-2 bg-white dark:bg-[#141614] border border-[#E9E2D5] dark:border-[#2A2F2A] rounded-lg text-[#252522] dark:text-[#F8F6EF] focus:outline-hidden focus:border-[#315B4D] dark:focus:border-[#A9BBAA]"
               />
               <textarea
                 rows={2}
                 placeholder={t.achievements.descPlaceholder}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-hidden focus:border-blue-700"
+                className="w-full px-3 py-2 bg-white dark:bg-[#141614] border border-[#E9E2D5] dark:border-[#2A2F2A] rounded-lg text-[#252522] dark:text-[#F8F6EF] focus:outline-hidden focus:border-[#315B4D] dark:focus:border-[#A9BBAA]"
               />
               <div className="flex justify-end">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#F8F6EF] dark:text-[#141614] bg-[#315B4D] dark:bg-[#A9BBAA] hover:bg-[#25473C] dark:hover:bg-[#BFCFBF] rounded-lg transition-colors"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>{t.achievements.saveBtn}</span>
@@ -263,58 +280,88 @@ export const AchievementsSection: React.FC = () => {
             </form>
           )}
 
-          {/* Clean 2-Column Certificates & Awards Grid */}
+          {/* Editorial Certificate & Awards Gallery */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {filteredItems.map((item) => (
               <div
                 key={item.id}
-                className="p-6 rounded-2xl border bg-[#FAFAF9] border-slate-200/90 flex flex-col justify-between space-y-4 hover:border-slate-300 transition-colors"
+                className="rounded-2xl border bg-[#F8F6EF] dark:bg-[#222622] border-[#E9E2D5] dark:border-[#2A2F2A] overflow-hidden flex flex-col justify-between hover:border-[#A9BBAA] dark:hover:border-[#4B584C] transition-colors"
               >
-                <div className="space-y-3">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="space-y-1">
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                        <Award className="w-3.5 h-3.5 text-blue-700 shrink-0" />
-                        <span className="font-medium text-blue-700">
-                          {t.achievements.categoryLabels[item.category]}
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span className="font-mono tabular-nums">{item.year}</span>
-                      </div>
-                      <h3 className="text-base font-bold text-slate-950 leading-snug">{item.title}</h3>
-                      <div className="text-xs font-medium text-slate-600">{item.issuer}</div>
-                    </div>
-
-                    {item.id.startsWith('custom-ach-') && (
-                      <button
-                        type="button"
-                        onClick={() => handleDelete(item.id)}
-                        className="p-1.5 text-slate-400 hover:text-red-600 rounded-lg transition-colors shrink-0"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    )}
-                  </div>
-
-                  {(item.credentialNumber || item.validUntil) && (
+                <div>
+                  {/* Framed Certificate Scan Preview */}
+                  {item.certificateImage && (
                     <div
-                      className="text-[11px] font-mono text-slate-500 bg-white border border-slate-200/80 rounded-lg px-3 py-1.5 space-y-0.5"
-                      dir="ltr"
+                      onClick={() => openDocumentModal(item)}
+                      className="relative aspect-[16/10] w-full bg-[#EDE7DA] dark:bg-[#181B18] border-b border-[#E9E2D5] dark:border-[#2A2F2A] overflow-hidden cursor-pointer group"
+                      title={t.achievements.viewDoc}
                     >
-                      {item.credentialNumber && <div>{item.credentialNumber}</div>}
-                      {item.validUntil && <div className="text-slate-600">{item.validUntil}</div>}
+                      <img
+                        src={item.certificateImage}
+                        alt={item.title}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                      <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/95 dark:bg-[#1B1E1B]/95 text-[#252522] dark:text-[#F8F6EF] text-xs font-semibold shadow-sm border border-[#E9E2D5] dark:border-[#2A2F2A] group-hover:bg-[#315B4D] group-hover:text-[#F8F6EF] dark:group-hover:bg-[#A9BBAA] dark:group-hover:text-[#141614] transition-colors">
+                        <ZoomIn className="w-3.5 h-3.5" />
+                        <span>{t.achievements.viewDoc}</span>
+                      </span>
                     </div>
                   )}
 
-                  <p className="text-sm text-slate-600 leading-relaxed">{item.description}</p>
+                  <div className="p-6 space-y-3">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="space-y-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-[#5A5852] dark:text-[#B2B5AE]">
+                          <Award className="w-3.5 h-3.5 text-[#315B4D] dark:text-[#A9BBAA] shrink-0" />
+                          <span className="font-medium text-[#315B4D] dark:text-[#A9BBAA]">
+                            {t.achievements.categoryLabels[item.category]}
+                          </span>
+                          <span aria-hidden="true">·</span>
+                          <span className="font-mono tabular-nums">{item.year}</span>
+                        </div>
+                        <h3 className="text-base font-bold text-[#252522] dark:text-[#F8F6EF] leading-snug">
+                          {item.title}
+                        </h3>
+                        <div className="text-xs font-medium text-[#5A5852] dark:text-[#B2B5AE]">
+                          {item.issuer}
+                        </div>
+                      </div>
+
+                      {item.id.startsWith('custom-ach-') && (
+                        <button
+                          type="button"
+                          onClick={() => handleDelete(item.id)}
+                          className="p-1.5 text-[#7C7970] hover:text-red-600 dark:hover:text-red-400 rounded-lg transition-colors shrink-0"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      )}
+                    </div>
+
+                    {(item.credentialNumber || item.validUntil) && (
+                      <div
+                        className="text-[11px] font-mono text-[#5A5852] dark:text-[#B2B5AE] bg-white dark:bg-[#141614] border border-[#E9E2D5] dark:border-[#2A2F2A] rounded-lg px-3 py-1.5 space-y-0.5"
+                        dir="ltr"
+                      >
+                        {item.credentialNumber && <div>{item.credentialNumber}</div>}
+                        {item.validUntil && (
+                          <div className="text-[#252522] dark:text-[#E5ECE6]">{item.validUntil}</div>
+                        )}
+                      </div>
+                    )}
+
+                    <p className="text-sm text-[#5A5852] dark:text-[#B2B5AE] leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
                 </div>
 
                 {item.certificateImage && (
-                  <div className="pt-3 border-t border-slate-200/80 flex items-center justify-between gap-3">
+                  <div className="px-6 py-3.5 border-t border-[#E9E2D5] dark:border-[#2F352F] flex items-center justify-between gap-3">
                     <button
                       type="button"
                       onClick={() => openDocumentModal(item)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-800 transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#315B4D] dark:text-[#A9BBAA] hover:underline underline-offset-4 transition-colors"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       <span>{t.achievements.viewDoc}</span>
@@ -323,7 +370,7 @@ export const AchievementsSection: React.FC = () => {
                     <a
                       href={item.certificateImage}
                       download={`${item.id}.jpg`}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-slate-900 transition-colors"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#5A5852] dark:text-[#B2B5AE] hover:text-[#252522] dark:hover:text-[#F8F6EF] transition-colors"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>{t.achievements.downloadImg}</span>
@@ -339,21 +386,21 @@ export const AchievementsSection: React.FC = () => {
       {/* High-Resolution Certificate Image Lightbox Modal */}
       {activeDocModal && activeDocModal.certificateImage && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/85 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#141614]/85 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           onClick={() => setActiveDocId(null)}
         >
           <div
-            className="relative w-full max-w-4xl max-h-[92vh] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden"
+            className="relative w-full max-w-4xl max-h-[92vh] bg-white dark:bg-[#1B1E1B] rounded-2xl shadow-2xl border border-[#E9E2D5] dark:border-[#2A2F2A] flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-4 bg-[#FAFAF9]">
+            <div className="px-5 py-3.5 border-b border-[#E9E2D5] dark:border-[#2A2F2A] flex items-center justify-between gap-4 bg-[#F8F6EF] dark:bg-[#222622]">
               <div className="min-w-0">
-                <h3 className="text-sm sm:text-base font-bold text-slate-950 truncate">
+                <h3 className="text-sm sm:text-base font-bold text-[#252522] dark:text-[#F8F6EF] truncate">
                   {activeDocModal.title}
                 </h3>
-                <p className="text-xs text-slate-500 truncate">
+                <p className="text-xs text-[#5A5852] dark:text-[#B2B5AE] truncate">
                   {activeDocModal.issuer} · {activeDocModal.year}
                 </p>
               </div>
@@ -361,7 +408,7 @@ export const AchievementsSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsZoomed(!isZoomed)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#252522] dark:text-[#F8F6EF] bg-white dark:bg-[#141614] hover:bg-[#E9E2D5]/50 dark:hover:bg-[#2E342E] border border-[#E9E2D5] dark:border-[#2A2F2A] rounded-lg transition-colors"
                 >
                   {isZoomed ? <ZoomOut className="w-3.5 h-3.5" /> : <ZoomIn className="w-3.5 h-3.5" />}
                   <span className="hidden sm:inline">
@@ -371,7 +418,7 @@ export const AchievementsSection: React.FC = () => {
                 <a
                   href={personalInfo.certificatesPdfPath}
                   download="Kumpulan_Sertifikat_Salwa_Jihan_Aulia.pdf"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-slate-950 hover:bg-blue-700 rounded-lg transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#F8F6EF] dark:text-[#141614] bg-[#315B4D] dark:bg-[#A9BBAA] hover:bg-[#25473C] dark:hover:bg-[#BFCFBF] rounded-lg transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">{t.achievements.downloadPdf}</span>
@@ -379,7 +426,7 @@ export const AchievementsSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActiveDocId(null)}
-                  className="p-1.5 text-slate-400 hover:text-slate-800 hover:bg-slate-200 rounded-lg transition-colors"
+                  className="p-1.5 text-[#5A5852] dark:text-[#B2B5AE] hover:text-[#252522] dark:hover:text-[#F8F6EF] hover:bg-[#E9E2D5]/50 dark:hover:bg-[#2E342E] rounded-lg transition-colors"
                   aria-label="Close"
                 >
                   <X className="w-5 h-5" />
@@ -387,7 +434,7 @@ export const AchievementsSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex-1 overflow-auto bg-slate-900 p-4 sm:p-6 flex items-center justify-center">
+            <div className="flex-1 overflow-auto bg-[#141614] p-4 sm:p-6 flex items-center justify-center">
               <img
                 src={activeDocModal.certificateImage}
                 alt={activeDocModal.title}
@@ -401,17 +448,17 @@ export const AchievementsSection: React.FC = () => {
               />
             </div>
 
-            <div className="px-5 py-3 border-t border-slate-200 bg-[#FAFAF9] flex items-center justify-between gap-4 text-xs">
+            <div className="px-5 py-3 border-t border-[#E9E2D5] dark:border-[#2A2F2A] bg-[#F8F6EF] dark:bg-[#222622] flex items-center justify-between gap-4 text-xs">
               <button
                 type="button"
                 onClick={() => navigateDocument(-1)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 font-semibold text-[#252522] dark:text-[#F8F6EF] bg-white dark:bg-[#141614] hover:bg-[#E9E2D5]/50 dark:hover:bg-[#2E342E] border border-[#E9E2D5] dark:border-[#2A2F2A] rounded-lg transition-colors"
               >
                 <ChevronLeft className="w-4 h-4" />
                 <span>{t.achievements.prevDoc}</span>
               </button>
 
-              <span className="font-mono text-slate-500 tabular-nums">
+              <span className="font-mono text-[#5A5852] dark:text-[#B2B5AE] tabular-nums">
                 {t.achievements.docCounterLabel}{' '}
                 {docItems.findIndex((i) => i.id === activeDocModal.id) + 1} / {docItems.length}
               </span>
@@ -419,7 +466,7 @@ export const AchievementsSection: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigateDocument(1)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 font-semibold text-[#252522] dark:text-[#F8F6EF] bg-white dark:bg-[#141614] hover:bg-[#E9E2D5]/50 dark:hover:bg-[#2E342E] border border-[#E9E2D5] dark:border-[#2A2F2A] rounded-lg transition-colors"
               >
                 <span>{t.achievements.nextDoc}</span>
                 <ChevronRight className="w-4 h-4" />

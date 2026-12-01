@@ -4,27 +4,24 @@ import {
   ExperienceItem,
   AchievementItem,
   TestimonialItem,
-  CvData,
+  EducationItem,
 } from '../types';
 
 export const personalInfo = {
   name: 'Salwa Jihan Aulia',
   role: 'Mahasiswa Sistem Informasi',
-  tagline: 'Sistem Informasi Akuntansi · Tata Kelola Data · Pengembangan Web',
+  tagline: 'From Accounting Precision to Information Systems Innovation.',
   university: 'Universitas Komputama Cilacap',
   major: 'S1 Sistem Informasi',
   previousVocational: 'SMKN Karangpucung — Jurusan Akuntansi',
   cohortYear: '2026',
   location: 'Cilacap, Jawa Tengah, Indonesia',
   avatarImage: '/assets/aistudio/WhatsApp_Image_2026-10-26_at_01.02.36_f7bed686.jpeg',
-  originalPdfPhoto: '/salwa_photo_0.jpg',
-  pdfPath: '/assets/aistudio/CV_Profesional_-_Salwa_Jihan_Aulia_5c8bc402.pdf',
-  portfolioPdfPath: '/assets/aistudio/Portofolio_67c513ec.pdf',
   certificatesPdfPath: '/assets/aistudio/sertifikat_f988b0ba.pdf',
   heroLead:
-    'Mahasiswa S1 Sistem Informasi di Universitas Komputama Cilacap dengan latar belakang vokasi Akuntansi dari SMKN Karangpucung. Menggabungkan ketelitian pembukuan finansial dengan pemikiran sistemik sistem informasi.',
+    'Saya adalah mahasiswa S1 Sistem Informasi di Universitas Komputama Cilacap dengan latar belakang pendidikan vokasi Akuntansi dari SMKN Karangpucung. Saya memiliki ketertarikan untuk memadukan ketelitian dalam pengelolaan keuangan dengan pola pikir sistematis dalam memahami, menganalisis, dan mengembangkan sistem informasi.',
   aboutIntro:
-    'Saya adalah mahasiswa Program Studi S1 Sistem Informasi (Angkatan 2026) di Universitas Komputama Cilacap yang membangun fondasi akademiknya di atas keahlian vokasi Akuntansi dari SMKN Karangpucung. Kebiasaan menyusun jurnal, rekonsiliasi, dan verifikasi data keuangan membentuk cara pandang saya bahwa perangkat lunak dan sistem informasi bisnis harus selalu berangkat dari kerapian data dan kejelasan alur kerja nyata.',
+    'Saya adalah mahasiswa Program Studi S1 Sistem Informasi (Angkatan 2026) di Universitas Komputama Cilacap yang membangun fondasi akademiknya di atas keahlian vokasi Akuntansi dari SMKN Karangpucung (tersertifikasi BNSP SAK ETAP) serta pengalaman Praktik Kerja Lapangan di KSP Surya Mandiri.',
   vision:
     'Menjadi profesional Sistem Informasi yang mampu menjembatani ketelitian tata kelola akuntansi dengan perancangan sistem digital yang akurat, akuntabel, dan mudah digunakan.',
   mission:
@@ -35,10 +32,50 @@ export const personalInfo = {
     phoneClean: '6283169580604',
     instagram: '@squel_sytr',
     instagramUrl: 'https://instagram.com/squel_sytr',
-    linkedinDefault: 'https://www.linkedin.com/in/salwa-jihan-aulia',
-    linkedinDisplay: 'linkedin.com/in/salwa-jihan-aulia',
   },
 };
+
+export const educationData: EducationItem[] = [
+  {
+    id: 'edu-1',
+    institution: 'Universitas Komputama Cilacap',
+    program: 'Program Studi S1 Sistem Informasi · Angkatan 2026',
+    period: '2026 – Sekarang',
+    highlights:
+      'Mahasiswa Sistem Informasi Kelas A · Berfokus pada perancangan sistem informasi bisnis, struktur data, pemrograman dasar, serta penerapan nilai kepemimpinan adaptif IDEAL.',
+    isPrimary: true,
+  },
+  {
+    id: 'edu-2',
+    institution: 'SMKN Karangpucung',
+    program: 'Pendidikan Vokasi — Jurusan Akuntansi',
+    period: '3 Tahun',
+    highlights:
+      'Menyelesaikan pendidikan kejuruan Akuntansi selama 3 tahun · Tersertifikasi kompetensi BNSP Klaster SAK ETAP, menuntaskan PKL 4 bulan di KSP Surya Mandiri, pembukuan jurnal umum, dan audit spreadsheet.',
+    isPrimary: true,
+  },
+  {
+    id: 'edu-3',
+    institution: 'SMPN Cimanggu 1',
+    program: 'Pendidikan Menengah Pertama',
+    period: '3 Tahun',
+    highlights: 'Menyelesaikan pendidikan menengah pertama di Cimanggu, Cilacap.',
+  },
+  {
+    id: 'edu-4',
+    institution: 'SDN Bantarpanjang 05',
+    program: 'Pendidikan Dasar',
+    period: '6 Tahun',
+    highlights: 'Menyelesaikan pendidikan sekolah dasar di Bantarpanjang.',
+  },
+  {
+    id: 'edu-5',
+    institution: 'TK Al-Muslimun',
+    program: 'Pendidikan Anak Usia Dini',
+    period: '2 Tahun',
+    highlights: 'Pendidikan taman kanak-kanak.',
+  },
+];
 
 export const projectsData: Project[] = [
   {
@@ -50,7 +87,9 @@ export const projectsData: Project[] = [
     year: '2026',
     role: 'Perancang Alur Sistem',
     team: 'Studi Mandiri · Universitas Komputama',
-    image: '/src/assets/images/project_accounting_systems_1796016891703.jpg',
+    tools: ['Flowchart Sistem', 'Struktur Data Logis', 'SAK ETAP', 'Dokumentasi Kebutuhan'],
+    isExampleTemplate: true,
+    image: '/assets/projects/project_accounting_systems_1796016891703.jpg',
     objective:
       'Menghubungkan pemahaman siklus pembukuan akuntansi dengan alur kerja aplikasi digital agar pencatatan transaksi hingga pelaporan tersusun logis dan minim kesalahan input.',
     results:
@@ -79,7 +118,9 @@ export const projectsData: Project[] = [
     year: 'SMKN Karangpucung',
     role: 'Penyusun Laporan & Auditor Data',
     team: 'Praktik Vokasi Akuntansi (3 Tahun)',
-    image: '/src/assets/images/project_spreadsheet_audit_1796016891732.jpg',
+    tools: ['Microsoft Excel', 'Spreadsheet Audit', 'Jurnal Umum & Buku Besar', 'SAK ETAP'],
+    isExampleTemplate: true,
+    image: '/assets/projects/project_spreadsheet_audit_1796016891732.jpg',
     objective:
       'Menyusun laporan keuangan, pembukuan jurnal umum, dan rekonsiliasi data finansial secara rapi, teliti, dan dapat diverifikasi.',
     results:
@@ -93,7 +134,7 @@ export const projectsData: Project[] = [
         'Pembukuan Jurnal Umum & Buku Besar Terstruktur',
         'Lembar Rekonsiliasi & Pengecekan Kesesuaian Saldo',
         'Formula Spreadsheet Otomatis untuk Rekapitulasi Finansial',
-        'Laporan Keuangan Periodik Siap Evaluasi',
+        'Laporan Keuangan Periodik Siap Evaluasi (SAK ETAP)',
       ],
       impact:
         'Membentuk standar ketelitian tinggi dan pola pikir terstruktur yang kini menjadi fondasi utama saat mempelajari struktur data dan sistem informasi.',
@@ -108,7 +149,9 @@ export const projectsData: Project[] = [
     year: '2026',
     role: 'Penyusun Makalah & Presenter',
     team: 'Kolaborasi Tim (2 Orang)',
-    image: '/src/assets/images/case_study_islamic_information_1792954075916.jpg',
+    tools: ['Penulisan Ilmiah', 'Slide Presentasi', 'Analisis Etika Data'],
+    isExampleTemplate: true,
+    image: '/assets/projects/case_study_islamic_information_1792954075916.jpg',
     objective: 'Membahas pengelolaan dan tata kelola informasi dari sudut pandang nilai-nilai Islam.',
     results: 'Naskah makalah ilmiah lengkap beserta slide presentasi visual yang terstruktur.',
     summary:
@@ -126,28 +169,28 @@ export const projectsData: Project[] = [
       islamicPrinciples: [
         {
           name: 'Tabayyun',
-          arabic: 'التثبت والتبين',
+          arabic: 'At-Tatsabbut wa at-Tabayyun',
           meaning: 'Verifikasi, validasi, dan klarifikasi kebenaran data sebelum diproses atau disebarkan.',
           applicationInIT:
             'Validasi input pengguna, pengecekan integritas data (data cleansing), serta mencegah pemrosesan informasi keliru.',
         },
         {
           name: 'Amanah',
-          arabic: 'الأمانة',
+          arabic: 'Al-Amanah',
           meaning: 'Tanggung jawab penuh dalam menjaga kerahasiaan dan kepercayaan data yang dititipkan.',
           applicationInIT:
             'Perlindungan privasi pengguna, kontrol akses berbasis peran, dan kepatuhan etika keamanan informasi.',
         },
         {
           name: 'Shiddiq',
-          arabic: 'الصدق',
+          arabic: 'Ash-Shidq',
           meaning: 'Kejujuran dan integritas dalam menyajikan fakta serta pelaporan tanpa manipulasi.',
           applicationInIT:
             'Transparansi pencatatan log sistem dan integritas laporan keuangan tanpa rekayasa data.',
         },
         {
           name: 'Fathanah',
-          arabic: 'الفطانة',
+          arabic: 'Al-Fathanah',
           meaning: 'Kecerdasan dan kebijaksanaan profesional dalam merancang solusi yang tepat guna.',
           applicationInIT:
             'Pemilihan struktur data efisien dan perancangan alur sistem yang benar-benar memecahkan masalah pengguna.',
@@ -157,30 +200,32 @@ export const projectsData: Project[] = [
   },
   {
     id: 'portofolio-web-interaktif',
-    title: 'Portofolio Web & Curriculum Vitae Interaktif',
-    subtitle: 'Pengembangan Antarmuka Web Modern dengan React, TypeScript & Tailwind CSS',
+    title: 'Website Portofolio Akademik Modern',
+    subtitle: 'Pengembangan Antarmuka Web Editorial dengan React, TypeScript & Tailwind CSS',
     category: 'Pengembangan Web',
     course: 'Proyek Mandiri Web',
     year: '2026',
     role: 'Perancang UI & Pengembang Web',
     team: 'Universitas Komputama Cilacap',
-    image: '/src/assets/images/project_web_portfolio_ui_1796017633666.jpg',
+    tools: ['React', 'TypeScript', 'Tailwind CSS', 'Desain Responsif'],
+    isExampleTemplate: true,
+    image: '/assets/projects/project_web_portfolio_ui_1796017633666.jpg',
     objective:
-      'Merancang etalase digital profesional untuk menampilkan profil, rekam jejak pendidikan, karya, serta CV siap cetak dalam satu pengalaman web yang rapi dan responsif.',
+      'Merancang etalase digital profesional berkonsep Modern Editorial untuk menampilkan profil akademik, pendidikan, keahlian, karya, dan sertifikat resmi secara responsif.',
     results:
-      'Website portofolio responsif dengan fitur CV A4 cetak-PDF (Modern & ATS-Friendly), galeri proyek terfilter, dan integrasi kontak langsung.',
+      'Website portofolio multibahasa responsif dengan galeri sertifikat terverifikasi, mode terang/gelap, serta panel kontak yang dapat dikelola langsung.',
     summary:
-      'Implementasi langsung kemampuan pengembangan web modern untuk menghadirkan identitas profesional yang bersih, mudah dijelajahi di desktop maupun perangkat mobile.',
+      'Implementasi langsung kemampuan pengembangan antarmuka web modern untuk menghadirkan identitas akademik yang rapi, multibahasa, dan nyaman dijelajahi di desktop maupun ponsel.',
     details: {
       problemContext:
-        'Dokumen statis saja sering kali terbatas dalam menampilkan konteks karya secara menyeluruh. Website ini dibangun agar perekrut, dosen, maupun rekan kolaborasi dapat menelusuri portofolio dan mengunduh CV dengan cepat.',
+        'Profil akademik perlu disajikan secara terstruktur agar dosen, perekrut, maupun mitra kolaborasi dapat menelusuri rekam jejak pendidikan, sertifikasi resmi, dan proyek dalam satu platform.',
       deliverables: [
-        'Antarmuka Responsif Desktop, Tablet & Smartphone',
-        'Sistem Dokumen CV Interaktif Siap Cetak A4 & ATS-Friendly',
+        'Antarmuka Editorial Responsif Desktop, Tablet & Smartphone',
+        'Sistem Multibahasa (Indonesia, English, Arab Latin, Mandarin, Jepang)',
         'Arsitektur Komponen Terstruktur dengan TypeScript',
       ],
       impact:
-        'Menjadi representasi identitas digital profesional sekaligus bukti nyata penerapan pemrograman web.',
+        'Menjadi representasi personal branding akademik sekaligus bukti nyata penerapan pemrograman web.',
     },
   },
 ];
@@ -188,83 +233,67 @@ export const projectsData: Project[] = [
 export const skillsData: SkillItem[] = [
   {
     id: 'sk-1',
-    name: 'Akuntansi & Pembukuan',
-    type: 'Teknis',
-    levelLabel: 'Kuat (Vokasi 3 Tahun)',
-    proficiency: 90,
+    name: 'Perancangan Alur Sistem & Logika Data',
+    type: 'Technical',
     description:
-      'Penyusunan laporan keuangan, pembukuan jurnal umum, buku besar, serta rekonsiliasi transaksi finansial.',
-    evidence: 'Sertifikasi BNSP SAK ETAP · PKL KSP Surya Mandiri · SMKN Karangpucung',
+      'Mengintegrasikan pemahaman alur proses bisnis ke rancangan alur kerja aplikasi digital (SIA) dan pengorganisasian struktur data.',
+    evidence: 'S1 Sistem Informasi · Universitas Komputama Cilacap',
   },
   {
     id: 'sk-2',
-    name: 'Pengolahan Data Excel / Spreadsheet',
-    type: 'Teknis',
-    levelLabel: 'Mahir Praktik',
-    proficiency: 88,
+    name: 'Pengembangan Antarmuka Web Dasar',
+    type: 'Technical',
     description:
-      'Pengoperasian aplikasi pengolah angka untuk audit data finansial, rekapitulasi saldo, dan otomasi tabel perhitungan.',
-    evidence: 'Audit & Analisis Data Finansial SMKN Karangpucung',
+      'Memahami dasar pemrograman web terstruktur menggunakan HTML, CSS, TypeScript, dan React untuk membangun antarmuka yang rapi dan responsif.',
+    evidence: 'Studi Sistem Informasi · Proyek Web Portofolio 2026',
   },
   {
     id: 'sk-3',
-    name: 'Analisis Data Logis & Struktur Data',
-    type: 'Teknis',
-    levelLabel: 'Berkembang Aktif',
-    proficiency: 82,
+    name: 'Microsoft Excel & Pengolahan Spreadsheet',
+    type: 'Technical',
     description:
-      'Mengembangkan logika komputasional, ketelitian verifikasi data, dan pengorganisasian struktur informasi.',
-    evidence: 'S1 Sistem Informasi · Universitas Komputama',
+      'Mengoperasikan aplikasi pengolah angka untuk tabulasi data terstruktur, formula rekapitulasi, dan pengecekan konsistensi angka.',
+    evidence: 'Praktik Vokasi 3 Tahun · SMKN Karangpucung',
   },
   {
     id: 'sk-4',
-    name: 'Perancangan Alur Sistem & Pemrograman Dasar',
-    type: 'Teknis',
-    levelLabel: 'Berkembang Aktif',
-    proficiency: 80,
+    name: 'Pembukuan Jurnal & Laporan Keuangan (SAK ETAP)',
+    type: 'Accounting',
     description:
-      'Integrasi pemahaman proses bisnis akuntansi ke alur kerja aplikasi digital (SIA) serta dasar pengembangan web.',
-    evidence: 'Sistem Informasi Akuntansi (SIA) · 2026',
+      'Penyusunan laporan keuangan berbasis standar SAK ETAP, pembukuan jurnal umum, buku besar, serta dokumentasi transaksi finansial.',
+    evidence: 'Sertifikasi BNSP Teknisi Akuntansi · SMKN Karangpucung',
   },
   {
     id: 'sk-5',
-    name: 'Komunikasi & Kerja Sama Tim',
-    type: 'Nonteknis',
-    levelLabel: 'Kuat',
-    proficiency: 88,
+    name: 'Rekonsiliasi & Verifikasi Data Finansial',
+    type: 'Accounting',
     description:
-      'Kolaborasi penyusunan karya ilmiah, penyampaian presentasi terstruktur, serta komunikasi yang jelas dan sopan.',
-    evidence: 'Penyusun & Presenter Makalah Tim · 2026',
+      'Melakukan pengecekan kesesuaian saldo, penelusuran dokumen transaksi, dan verifikasi data keuangan secara teliti di lingkungan kerja nyata.',
+    evidence: 'PKL KSP Surya Mandiri (4 Bulan) · Praktik Audit Spreadsheet',
   },
   {
     id: 'sk-6',
-    name: 'Kerapian, Ketelitian & Verifikasi Data',
-    type: 'Nonteknis',
-    levelLabel: 'Kuat',
-    proficiency: 92,
+    name: 'Administrasi Keuangan Koperasi & Arsip',
+    type: 'Accounting',
     description:
-      'Kebiasaan teliti dalam memeriksa keakuratan angka, dokumen, dan tanggung jawab terhadap keabsahan informasi.',
-    evidence: 'Praktik Pembukuan & Rekonsiliasi Keuangan',
+      'Pengelolaan administrasi catatan transaksi simpan pinjam dan pengarsipan bukti pembukuan secara sistematis dan akuntabel.',
+    evidence: 'Praktik Kerja Lapangan (PKL) KSP Surya Mandiri 2025',
   },
   {
     id: 'sk-7',
-    name: 'Kepemimpinan Adaptif (Nilai IDEAL)',
-    type: 'Nonteknis',
-    levelLabel: 'Aktif Diterapkan',
-    proficiency: 84,
+    name: 'Komunikasi, Organisasi & Kerja Sama Tim',
+    type: 'Soft',
     description:
-      'Penerapan sikap adaptif, kemauan belajar berkelanjutan, dan tanggung jawab sesuai nilai IDEAL Universitas Komputama.',
-    evidence: 'Pengembangan Diri Mahasiswa · 2026',
+      'Kolaborasi aktif dalam kepengurusan organisasi sekolah, kepanitiaan acara resmi, penyusunan karya ilmiah, serta presentasi terstruktur.',
+    evidence: 'OSIS Predikat A · Panitia MPLS & Wisuda · Makalah Tim 2026',
   },
   {
     id: 'sk-8',
-    name: 'Bahasa Inggris Akademik Profesional',
-    type: 'Nonteknis',
-    levelLabel: 'Berkembang Aktif',
-    proficiency: 76,
+    name: 'Ketelitian, Disiplin & Kepemimpinan Adaptif',
+    type: 'Soft',
     description:
-      'Pengembangan kemampuan membaca literatur teknis dan komunikasi akademik profesional dalam Bahasa Inggris.',
-    evidence: 'TOEIC Prediction Skor 430 (AMEC, Feb 2026) · S1 Sistem Informasi',
+      'Kebiasaan teliti dalam memeriksa keabsahan data, kedisiplinan kerja, serta sikap adaptif sesuai nilai IDEAL Universitas Komputama.',
+    evidence: 'LDDK Kodim 0703/Cilacap · TOEIC Prediction 430 (AMEC)',
   },
 ];
 
@@ -483,174 +512,10 @@ export const defaultTestimonialsList: TestimonialItem[] = [
   {
     id: 'test-slot-2',
     quote:
-      '“[Placeholder Testimoni Rekan Tim / Klien] — Ruang ini disiapkan untuk ulasan nyata dari rekan penyusun makalah, anggota tim proyek, atau pihak yang pernah bekerja sama dengan Anda.”',
+      '“[Placeholder Testimoni Rekan Tim / Pembimbing PKL] — Ruang ini disiapkan untuk ulasan nyata dari pembimbing PKL KSP Surya Mandiri, anggota tim proyek, atau pihak yang pernah bekerja sama dengan Anda.”',
     authorName: 'Nama Rekan Kolaborasi',
-    authorRole: 'Rekan Tim Proyek / Kolega',
-    organization: 'Instansi / Kelompok Studi',
+    authorRole: 'Pembimbing PKL / Rekan Tim',
+    organization: 'KSP Surya Mandiri / Kelompok Studi',
     isPlaceholder: true,
   },
 ];
-
-export const defaultCvData: CvData = {
-  fullName: 'Salwa Jihan Aulia',
-  headline: 'Mahasiswa Sistem Informasi',
-  location: 'Cilacap, Jawa Tengah',
-  email: 'salwajihanaulia2@gmail.com',
-  phone: '+62 831-6958-0604',
-  instagram: 'instagram.com/squel_sytr',
-  summary:
-    'Mahasiswa S1 Sistem Informasi di Universitas Komputama Cilacap dengan latar belakang vokasi Akuntansi dari SMKN Karangpucung. Memiliki perpaduan keahlian yang kuat antara ketelitian analisis keuangan dan pemikiran sistemik di bidang sistem informasi.',
-  careerObjective:
-    'Berkomitmen untuk terus berkembang dalam perancangan sistem informasi bisnis, tata kelola data, dan rekayasa perangkat lunak.',
-  education: [
-    {
-      id: 'edu-1',
-      institution: 'Universitas Komputama Cilacap',
-      program: 'S1 Sistem Informasi',
-      period: '2026 - Sekarang',
-      highlights:
-        'Mahasiswa Sistem Informasi A · Fokus pada sistem informasi bisnis, pemrograman dasar, struktur data, serta penerapan nilai IDEAL.',
-    },
-    {
-      id: 'edu-2',
-      institution: 'SMKN Karangpucung',
-      program: 'Jurusan Akuntansi',
-      period: '3 Tahun',
-      highlights:
-        'Studi Keahlian Akuntansi: penyusunan laporan keuangan, pembukuan jurnal umum, rekonsiliasi, serta audit data finansial menggunakan spreadsheet.',
-    },
-    {
-      id: 'edu-3',
-      institution: 'SMPN Cimanggu 1',
-      program: 'Pendidikan Menengah Pertama',
-      period: '3 Tahun',
-      highlights: 'Menyelesaikan pendidikan menengah pertama di Cimanggu, Cilacap.',
-    },
-    {
-      id: 'edu-4',
-      institution: 'SDN Bantarpanjang 05',
-      program: 'Pendidikan Dasar',
-      period: '6 Tahun',
-      highlights: 'Menyelesaikan pendidikan sekolah dasar di Bantarpanjang.',
-    },
-    {
-      id: 'edu-5',
-      institution: 'TK Al-Muslimun',
-      program: 'Pendidikan Anak Usia Dini',
-      period: '2 Tahun',
-      highlights: 'Pendidikan taman kanak-kanak.',
-    },
-  ],
-  projects: [
-    {
-      id: 'proj-1',
-      title: 'Universitas Komputama Cilacap',
-      context: 'Mahasiswa Sistem Informasi A',
-      period: '2026 - Sekarang',
-      role: 'Mahasiswa S1 Sistem Informasi',
-      points: [
-        'Fokus pada perancangan sistem informasi bisnis, pemrograman dasar, dan struktur data.',
-        'Mengembangkan kemampuan logika komputasional dan bahasa Inggris akademik profesional.',
-      ],
-    },
-    {
-      id: 'proj-2',
-      title: 'SMKN Karangpucung',
-      context: 'Studi Keahlian Akuntansi (3 Tahun)',
-      period: '3 Tahun',
-      role: 'Siswa Vokasi Akuntansi',
-      points: [
-        'Menyusun laporan keuangan, pembukuan jurnal umum, dan rekonsiliasi.',
-        'Mengoperasikan aplikasi pengolah angka (spreadsheet) untuk audit dan pengolahan data finansial.',
-        'Melatih kerapian, ketelitian, dan tanggung jawab terhadap verifikasi data.',
-      ],
-    },
-    {
-      id: 'proj-3',
-      title: 'Pengembangan Diri & Keahlian Digital',
-      context: 'Sistem Informasi Akuntansi (SIA)',
-      period: '2026',
-      role: 'Pengembangan Kompetensi',
-      points: [
-        'Integrasi pemahaman proses bisnis akuntansi ke dalam alur kerja aplikasi digital.',
-        'Penerapan konsep adaptif dan kepemimpinan sesuai nilai IDEAL Universitas Komputama.',
-      ],
-    },
-    {
-      id: 'proj-pkl',
-      title: 'KSP Surya Mandiri — Praktik Kerja Lapangan (PKL)',
-      context: 'Konsentrasi Keahlian Akuntansi',
-      period: 'Jul – Nov 2025',
-      role: 'Peserta PKL Bidang Akuntansi',
-      points: [
-        'Menyelesaikan program Praktik Kerja Lapangan selama 4 bulan di KSP Surya Mandiri.',
-        'Mempraktikkan pencatatan transaksi, verifikasi dokumen, dan administrasi keuangan koperasi.',
-      ],
-    },
-  ],
-  extras: [
-    {
-      id: 'ext-bnsp',
-      title: 'Sertifikat Kompetensi Teknisi Akuntansi (Klaster SAK ETAP)',
-      organization: 'Badan Nasional Sertifikasi Profesi (BNSP) · No. 69200 3313 0062646 2025',
-      period: 'Des 2025',
-      description:
-        'Tersertifikasi kompeten secara nasional dalam Klaster Penyusunan Laporan Keuangan Berbasis SAK ETAP (berlaku 3 tahun).',
-    },
-    {
-      id: 'ext-toeic',
-      title: 'TOEIC Prediction Test — Skor Total 430 (Listening 140 · Reading 290)',
-      organization: 'American English Course · No. 482/AMEC/II/2026',
-      period: 'Feb 2026',
-      description:
-        'Sertifikat pencapaian kemampuan Bahasa Inggris uji prediksi TOEIC yang dilaksanakan di SMK Negeri Karangpucung.',
-    },
-    {
-      id: 'ext-osis',
-      title: 'Anggota OSIS SMK Negeri Karangpucung (Predikat A / Amat Baik)',
-      organization: 'OSIS SMKN Karangpucung · No. 420/OSIS/SMKNEKA/II/2026',
-      period: '2024 – 2025',
-      description:
-        'Aktif dalam kepengurusan OSIS serta menjadi Panitia MPLS (Jul 2024) dan Panitia Pelepasan & Wisuda Kelas XII Angkatan 18 (Mei 2024).',
-    },
-    {
-      id: 'ext-1',
-      title: 'Makalah & Presentasi Manajemen Informasi Islam',
-      organization: 'Pendidikan Agama · Universitas Komputama Cilacap',
-      period: '2026',
-      description:
-        'Menyusun makalah ilmiah lengkap dan slide presentasi bersama rekan mengenai pengelolaan informasi beretika berdasarkan prinsip Tabayyun, Amanah, Shiddiq, dan Fathanah.',
-    },
-    {
-      id: 'ext-lddk',
-      title: 'Latihan Dasar Disiplin Korps (LDDK) — Hasil Baik & Pramuka / Karate BKC',
-      organization: 'Kodim 0703/Cilacap · FORKI BKC · Pramuka SMKN Karangpucung',
-      period: '2023 – 2024',
-      description:
-        'Mengikuti pembinaan kedisiplinan dan kepemimpinan LDDK Kodim 0703/Cilacap (2023), Evaluasi BKC (2024), dan Penerimaan Tamu Ambalan (2023).',
-    },
-  ],
-  hardSkills: [
-    'Akuntansi & Pembukuan (Sertifikasi BNSP SAK ETAP)',
-    'Analisis Data Logis',
-    'Pengolahan Data Excel / Spreadsheet',
-    'Perancangan Alur Sistem (SIA)',
-    'Komunikasi & Kerja Sama Tim',
-  ],
-  softSkills: [
-    'Ketelitian & Kerapian Verifikasi Data',
-    'Berpikir Sistemik & Logika Komputasional',
-    'Adaptif & Kepemimpinan (Nilai IDEAL & OSIS)',
-    'Kedisiplinan & Kerja Sama Tim',
-  ],
-  tools: [
-    'Microsoft Excel / Spreadsheet',
-    'Penyusunan Laporan Keuangan SAK ETAP',
-    'Perancangan Alur Sistem Digital',
-    'Pemrograman Dasar & Struktur Data',
-  ],
-  languages: [
-    { name: 'Bahasa Indonesia', level: 'Aktif (Penutur Asli)' },
-    { name: 'Bahasa Inggris', level: 'TOEIC Prediction 430 (AMEC, Feb 2026) · Akademik Profesional' },
-  ],
-};

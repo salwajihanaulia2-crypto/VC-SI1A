@@ -3,72 +3,80 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React from 'react';
+import { ThemeProvider } from './context/ThemeContext';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { LoadingScreen } from './components/LoadingScreen';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { AboutSection } from './components/AboutSection';
+import { ExperienceSection } from './components/ExperienceSection';
 import { SkillsSection } from './components/SkillsSection';
 import { ProjectsSection } from './components/ProjectsSection';
-import { ExperienceSection } from './components/ExperienceSection';
+import { AppsSection } from './components/AppsSection';
 import { AchievementsSection } from './components/AchievementsSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
+import { CallToActionSection } from './components/CallToActionSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { CvModal } from './components/CvModal';
+import { OfflineIndicator } from './components/OfflineIndicator';
 
 function PortfolioShell() {
-  const [isCvModalOpen, setIsCvModalOpen] = useState(false);
   const { isRtl } = useLanguage();
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAF9] text-slate-900 font-sans">
-      {/* Main Website Content (Hidden during A4 CV Print) */}
-      <div className="no-print flex-1 flex flex-col" dir={isRtl ? 'rtl' : 'ltr'}>
-        <Navbar onOpenCvModal={() => setIsCvModalOpen(true)} />
+    <div className="min-h-screen flex flex-col bg-[#F8F6EF] dark:bg-[#141614] text-[#252522] dark:text-[#F8F6EF] font-sans transition-colors duration-300">
+      <LoadingScreen />
+
+      {/* Main Website Content */}
+      <div className="flex-1 flex flex-col" dir={isRtl ? 'rtl' : 'ltr'}>
+        <Navbar />
 
         <main className="flex-1">
-          {/* 1. Homepage / Hero */}
-          <Hero onOpenCvModal={() => setIsCvModalOpen(true)} />
+          {/* 1. Home / Hero */}
+          <Hero />
 
           {/* 2. About Me */}
           <AboutSection />
 
-          {/* 3. Skills */}
+          {/* 3. Education & Academic Timeline */}
+          <ExperienceSection />
+
+          {/* 4. Skills */}
           <SkillsSection />
 
-          {/* 4. My Projects */}
+          {/* 5. Projects */}
           <ProjectsSection />
 
-          {/* 5. Experience & Education */}
-          <ExperienceSection onOpenCvModal={() => setIsCvModalOpen(true)} />
+          {/* 6. Interactive Accounting & Information Systems Apps */}
+          <AppsSection />
 
-          {/* 6. Achievements & Certificates */}
+          {/* 7. Certificates & Achievements */}
           <AchievementsSection />
 
-          {/* 7. Testimonials */}
+          {/* 8. Recommendations / Testimonials */}
           <TestimonialsSection />
 
-          {/* 8. Contact Me */}
+          {/* 9. Collaboration Call to Action */}
+          <CallToActionSection />
+
+          {/* 10. Contact */}
           <ContactSection />
         </main>
 
-        <Footer onOpenCvModal={() => setIsCvModalOpen(true)} />
+        <Footer />
       </div>
-
-      {/* Printable A4 CV & Official PDF Modal */}
-      <CvModal
-        isOpen={isCvModalOpen}
-        onClose={() => setIsCvModalOpen(false)}
-      />
+      <OfflineIndicator />
     </div>
   );
 }
 
 export default function App() {
   return (
-    <LanguageProvider>
-      <PortfolioShell />
-    </LanguageProvider>
+    <ThemeProvider>
+      <LanguageProvider>
+        <PortfolioShell />
+      </LanguageProvider>
+    </ThemeProvider>
   );
 }

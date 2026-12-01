@@ -9,6 +9,8 @@ export interface Project {
   year: string;
   role: string;
   team: string;
+  tools: string[];
+  isExampleTemplate?: boolean;
   image: string;
   objective: string;
   results: string;
@@ -26,12 +28,12 @@ export interface Project {
   };
 }
 
+export type SkillCategory = 'Technical' | 'Accounting' | 'Soft';
+
 export interface SkillItem {
   id: string;
   name: string;
-  type: 'Teknis' | 'Nonteknis';
-  levelLabel: string;
-  proficiency: number; // visual indicator 0-100
+  type: SkillCategory;
   description: string;
   evidence: string;
 }
@@ -71,45 +73,11 @@ export interface TestimonialItem {
   isPlaceholder?: boolean;
 }
 
-export interface CvEducationItem {
+export interface EducationItem {
   id: string;
   institution: string;
   program: string;
   period: string;
   highlights: string;
-}
-
-export interface CvProjectItem {
-  id: string;
-  title: string;
-  context: string;
-  period: string;
-  role: string;
-  points: string[];
-}
-
-export interface CvExtraItem {
-  id: string;
-  title: string;
-  organization: string;
-  period: string;
-  description: string;
-}
-
-export interface CvData {
-  fullName: string;
-  headline: string;
-  location: string;
-  email: string;
-  phone: string;
-  instagram: string;
-  summary: string;
-  careerObjective: string;
-  education: CvEducationItem[];
-  projects: CvProjectItem[];
-  extras: CvExtraItem[];
-  hardSkills: string[];
-  softSkills: string[];
-  tools: string[];
-  languages: { name: string; level: string }[];
+  isPrimary?: boolean;
 }
