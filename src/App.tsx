@@ -4,53 +4,71 @@
  */
 
 import React, { useState } from 'react';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { FeaturedWorks } from './components/FeaturedWorks';
-import { StoreSystemSimulator } from './components/StoreSystemSimulator';
-import { RequirementsMatrix } from './components/RequirementsMatrix';
+import { AboutSection } from './components/AboutSection';
 import { SkillsSection } from './components/SkillsSection';
+import { ProjectsSection } from './components/ProjectsSection';
+import { ExperienceSection } from './components/ExperienceSection';
+import { AchievementsSection } from './components/AchievementsSection';
+import { TestimonialsSection } from './components/TestimonialsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { PdfModal } from './components/PdfModal';
+import { CvModal } from './components/CvModal';
 
-export default function App() {
-  const [isPdfModalOpen, setIsPdfModalOpen] = useState(false);
+function PortfolioShell() {
+  const [isCvModalOpen, setIsCvModalOpen] = useState(false);
+  const { isRtl } = useLanguage();
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans selection:bg-blue-100 selection:text-blue-900">
-      {/* 3-Zone Navigation */}
-      <Navbar onOpenPdf={() => setIsPdfModalOpen(true)} />
+    <div className="min-h-screen flex flex-col bg-[#FAFAF9] text-slate-900 font-sans">
+      {/* Main Website Content (Hidden during A4 CV Print) */}
+      <div className="no-print flex-1 flex flex-col" dir={isRtl ? 'rtl' : 'ltr'}>
+        <Navbar onOpenCvModal={() => setIsCvModalOpen(true)} />
 
-      {/* Main Content Sections */}
-      <main className="flex-1">
-        {/* Hero Section */}
-        <Hero onOpenPdf={() => setIsPdfModalOpen(true)} />
+        <main className="flex-1">
+          {/* 1. Homepage / Hero */}
+          <Hero onOpenCvModal={() => setIsCvModalOpen(true)} />
 
-        {/* 2 Featured Case Studies */}
-        <FeaturedWorks />
+          {/* 2. About Me */}
+          <AboutSection />
 
-        {/* Interactive Systems Simulation (TPS, MIS, DSS) */}
-        <StoreSystemSimulator />
+          {/* 3. Skills */}
+          <SkillsSection />
 
-        {/* Searchable Information Requirements Matrix */}
-        <RequirementsMatrix />
+          {/* 4. My Projects */}
+          <ProjectsSection />
 
-        {/* Skills & Academic Education */}
-        <SkillsSection />
+          {/* 5. Experience & Education */}
+          <ExperienceSection onOpenCvModal={() => setIsCvModalOpen(true)} />
 
-        {/* Direct Contact & Interaction */}
-        <ContactSection />
-      </main>
+          {/* 6. Achievements & Certificates */}
+          <AchievementsSection />
 
-      {/* Footer */}
-      <Footer onOpenPdf={() => setIsPdfModalOpen(true)} />
+          {/* 7. Testimonials */}
+          <TestimonialsSection />
 
-      {/* Original PDF Reader & Download Modal */}
-      <PdfModal
-        isOpen={isPdfModalOpen}
-        onClose={() => setIsPdfModalOpen(false)}
+          {/* 8. Contact Me */}
+          <ContactSection />
+        </main>
+
+        <Footer onOpenCvModal={() => setIsCvModalOpen(true)} />
+      </div>
+
+      {/* Printable A4 CV & Official PDF Modal */}
+      <CvModal
+        isOpen={isCvModalOpen}
+        onClose={() => setIsCvModalOpen(false)}
       />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <PortfolioShell />
+    </LanguageProvider>
   );
 }

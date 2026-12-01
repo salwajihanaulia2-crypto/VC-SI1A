@@ -1,17 +1,21 @@
 import React from 'react';
 import { personalInfo } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
+import { LANGUAGE_OPTIONS } from '../i18n/translations';
 
 interface FooterProps {
-  onOpenPdf: () => void;
+  onOpenCvModal: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenPdf }) => {
+export const Footer: React.FC<FooterProps> = ({ onOpenCvModal }) => {
+  const { t, language, setLanguage } = useLanguage();
+
   return (
-    <footer className="border-t border-slate-200 bg-white py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <footer className="border-t border-slate-200 bg-[#FAFAF9] py-12">
+      <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10 space-y-6">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-1 text-center md:text-left">
-            <div className="text-base font-bold text-slate-900 tracking-tight">
+          <div className="space-y-1 text-center md:text-start">
+            <div className="font-display text-base font-semibold text-slate-950 tracking-tight">
               {personalInfo.name}
             </div>
             <div className="text-xs text-slate-500">
@@ -19,37 +23,64 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPdf }) => {
             </div>
           </div>
 
-          {/* Clean text navigation links */}
-          <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-600">
-            <a href="#profil" className="hover:text-blue-600 transition-colors">
-              Profil
+          <nav className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-600">
+            <a href="#home" className="hover:text-slate-950 transition-colors">
+              {t.nav.home}
             </a>
-            <a href="#karya" className="hover:text-blue-600 transition-colors">
-              Karya Terbaik
+            <a href="#about" className="hover:text-slate-950 transition-colors">
+              {t.nav.about}
             </a>
-            <a href="#simulasi" className="hover:text-blue-600 transition-colors">
-              Simulasi Alur Sistem
+            <a href="#skills" className="hover:text-slate-950 transition-colors">
+              {t.nav.skills}
             </a>
-            <a href="#kebutuhan-informasi" className="hover:text-blue-600 transition-colors">
-              Matriks Kebutuhan
+            <a href="#projects" className="hover:text-slate-950 transition-colors">
+              {t.nav.projects}
             </a>
-            <a href="#keahlian" className="hover:text-blue-600 transition-colors">
-              Keahlian
+            <a href="#experience" className="hover:text-slate-950 transition-colors">
+              {t.nav.experience}
             </a>
-            <a href="#kontak" className="hover:text-blue-600 transition-colors">
-              Kontak
+            <a href="#achievements" className="hover:text-slate-950 transition-colors">
+              {t.nav.achievements}
+            </a>
+            <a href="#contact" className="hover:text-slate-950 transition-colors">
+              {t.nav.contact}
             </a>
             <button
-              onClick={onOpenPdf}
-              className="hover:text-blue-600 transition-colors font-semibold text-blue-700"
+              type="button"
+              onClick={onOpenCvModal}
+              className="font-semibold text-blue-700 hover:text-blue-800 transition-colors"
             >
-              PDF Asli
+              {t.nav.openCv}
             </button>
-          </div>
+          </nav>
 
-          <div className="text-xs text-slate-400 font-mono text-center md:text-right">
-            © 2026 Salwa Jihan Aulia
+          <div className="text-xs text-slate-400 font-mono text-center md:text-end" dir="ltr">
+            © 2026 {personalInfo.name}
           </div>
+        </div>
+
+        {/* Footer Quick Language Switcher */}
+        <div className="pt-5 border-t border-slate-200/80 flex flex-wrap items-center justify-center md:justify-between gap-4 text-xs text-slate-500">
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <span>{t.footer.languagePrefix}</span>
+            {LANGUAGE_OPTIONS.map((opt) => (
+              <button
+                key={opt.code}
+                type="button"
+                onClick={() => setLanguage(opt.code)}
+                className={`px-2 py-0.5 rounded transition-colors ${
+                  language === opt.code
+                    ? 'font-semibold text-blue-700 bg-blue-50'
+                    : 'hover:text-slate-900'
+                }`}
+              >
+                {opt.nativeLabel}
+              </button>
+            ))}
+          </div>
+          <span className="font-mono text-[11px] text-slate-400" dir="ltr">
+            ID · EN · AR · JV · JA
+          </span>
         </div>
       </div>
     </footer>
