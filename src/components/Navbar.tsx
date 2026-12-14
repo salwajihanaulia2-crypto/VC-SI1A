@@ -4,6 +4,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
 import { LANGUAGE_OPTIONS } from '../i18n/translations';
 import { PWAInstallButton } from './PWAInstallButton';
+import { SavePortfolioButton } from './SavePortfolioButton';
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -137,6 +138,7 @@ export const Navbar: React.FC = () => {
               <Mail className="w-4 h-4" />
               <span>{t.nav.contact}</span>
             </a>
+            <SavePortfolioButton variant="drawer" />
             <div className="flex justify-center pt-1">
               <PWAInstallButton variant="card" />
             </div>

@@ -1,4 +1,9 @@
-export type ProjectCategory = 'Semua' | 'Sistem & Akuntansi' | 'Kajian Akademik' | 'Pengembangan Web';
+export type ProjectCategory =
+  | 'Semua'
+  | 'Sistem Keuangan'
+  | 'Analisis Data'
+  | 'Pengembangan Web'
+  | 'Kajian Akademik';
 
 export interface Project {
   id: string;

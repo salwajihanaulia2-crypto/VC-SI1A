@@ -11,24 +11,43 @@ import {
   Globe,
   Sun,
   Moon,
+  Download,
+  FileText,
+  CheckCircle2,
+  Loader2,
 } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 import { useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
 import { LANGUAGE_OPTIONS } from '../i18n/translations';
 import { PWAInstallButton } from './PWAInstallButton';
+import { SavePortfolioButton } from './SavePortfolioButton';
 import {
   CONTACT_UPDATED_EVENT,
   loadContactChannels,
   normalizeInstagramUrl,
   normalizePhoneClean,
 } from '../utils/contactStorage';
+import { exportPortfolioPdf } from '../utils/pdfExporter';
 
 export const Hero: React.FC = () => {
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [channels, setChannels] = useState(() => loadContactChannels());
+  const [pdfState, setPdfState] = useState<'idle' | 'generating' | 'done'>('idle');
   const { t, language, setLanguage } = useLanguage();
   const { theme, toggleTheme } = useTheme();
+
+  const handleDownloadCvPdf = async () => {
+    if (pdfState === 'generating') return;
+    setPdfState('generating');
+    try {
+      await exportPortfolioPdf(t, language);
+      setPdfState('done');
+      setTimeout(() => setPdfState('idle'), 3500);
+    } catch {
+      setPdfState('idle');
+    }
+  };
 
   useEffect(() => {
     const sync = () => setChannels(loadContactChannels());
@@ -81,9 +100,55 @@ export const Hero: React.FC = () => {
               <span>{theme === 'dark' ? t.hero.themeLight : t.hero.themeDark}</span>
             </button>
 
+            <SavePortfolioButton variant="bar" />
             <PWAInstallButton />
           </div>
         </div>
+
+        {/* Top CV PDF Download Box */}
+        <motion.div
+          id="cv-download-box"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-10 rounded-2xl bg-white/95 dark:bg-[#1B1E1B]/95 border border-[#E9E2D5] dark:border-[#2A2F2A] px-5 py-4 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        >
+          <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+            <div className="w-10 h-10 rounded-xl bg-[#F8F6EF] dark:bg-[#222622] border border-[#E9E2D5] dark:border-[#2A2F2A] flex items-center justify-center text-[#315B4D] dark:text-[#A9BBAA] shrink-0">
+              <FileText className="w-5 h-5" />
+            </div>
+            <div className="min-w-0 space-y-0.5">
+              <div className="text-sm font-semibold text-[#252522] dark:text-[#F8F6EF]">
+                {t.hero.cvBoxTitle}
+              </div>
+              <p className="text-xs text-[#5A5852] dark:text-[#B2B5AE] leading-relaxed">
+                {t.hero.cvBoxSubtitle}
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleDownloadCvPdf}
+            disabled={pdfState === 'generating'}
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#F8F6EF] dark:text-[#141614] bg-[#315B4D] dark:bg-[#A9BBAA] hover:bg-[#25473C] dark:hover:bg-[#BFCFBF] disabled:opacity-75 rounded-lg transition-colors whitespace-nowrap shrink-0 shadow-2xs cursor-pointer"
+          >
+            {pdfState === 'generating' ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
+            ) : pdfState === 'done' ? (
+              <CheckCircle2 className="w-4 h-4" />
+            ) : (
+              <Download className="w-4 h-4" />
+            )}
+            <span>
+              {pdfState === 'generating'
+                ? t.hero.cvBoxGenerating
+                : pdfState === 'done'
+                  ? t.hero.cvBoxDone
+                  : t.hero.cvBoxBtn}
+            </span>
+          </button>
+        </motion.div>
 
         {/* Balanced Split Editorial Hero */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-center">

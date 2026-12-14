@@ -59,6 +59,11 @@ export interface TranslationBundle {
       { kicker: string; title: string; subtitle: string }
     ];
     marquee: string[];
+    cvBoxTitle: string;
+    cvBoxSubtitle: string;
+    cvBoxBtn: string;
+    cvBoxGenerating: string;
+    cvBoxDone: string;
   };
   about: {
     kicker: string;
@@ -124,7 +129,12 @@ export interface TranslationBundle {
     saveBtn: string;
     updateBtn: string;
     editBtn: string;
-    categoryLabels: Record<'Semua' | 'Sistem & Akuntansi' | 'Kajian Akademik' | 'Pengembangan Web', string>;
+    categoryLabels: Record<'Semua' | 'Sistem Keuangan' | 'Analisis Data' | 'Pengembangan Web' | 'Kajian Akademik', string>;
+    searchPlaceholder: string;
+    resetFilterBtn: string;
+    emptyFilterMsg: string;
+    showingPrefix: string;
+    showingSuffix: string;
     viewDetail: string;
     tabOverview: string;
     tabPrinciples: string;
@@ -186,6 +196,11 @@ export interface TranslationBundle {
     prevDoc: string;
     nextDoc: string;
     docCounterLabel: string;
+    galleryStageKicker: string;
+    galleryStageHint: string;
+    prevSlide: string;
+    nextSlide: string;
+    tapHint: string;
     items: AchievementItem[];
   };
   testimonials: {
@@ -253,8 +268,75 @@ export interface TranslationBundle {
     pwaIosGuideBody: string;
     pwaBrowserGuideBody: string;
     offlineBanner: string;
+    tabInstitution: string;
+    tabReports: string;
     tabLedger: string;
     tabBep: string;
+    instTitle: string;
+    instDesc: string;
+    instRoleLabel: string;
+    instRoles: { staff: string; auditor: string; leader: string };
+    instCashBalanceLabel: string;
+    instReceivableLabel: string;
+    instBudgetUsageLabel: string;
+    instAuditStatusLabel: string;
+    instBudgetHeading: string;
+    instBudgetLimitLabel: string;
+    instBudgetRealizedLabel: string;
+    instBudgetStatusOk: string;
+    instBudgetStatusWarn: string;
+    instBudgetStatusOver: string;
+    instBudgetOpsLabel: string;
+    instBudgetEquipLabel: string;
+    instBudgetLendingLabel: string;
+    instSubmitHeading: string;
+    instUnitLabel: string;
+    instTypeLabel: string;
+    instTypeDeposit: string;
+    instTypeFee: string;
+    instTypeLending: string;
+    instTypeExpense: string;
+    instTypePayDebt: string;
+    instSubmitBtn: string;
+    instQueueHeading: string;
+    instApprovePostBtn: string;
+    instRejectBtn: string;
+    instStatusPending: string;
+    instStatusPosted: string;
+    instStatusRejected: string;
+    instAuditTrailHeading: string;
+    instExportAuditBtn: string;
+    instViewReportsBtn: string;
+    instEmptyQueue: string;
+    reportsTitle: string;
+    reportsDesc: string;
+    entityLabel: string;
+    periodLabel: string;
+    exportReportCsvBtn: string;
+    quickAddBtn: string;
+    closeQuickAddBtn: string;
+    openLedgerBtn: string;
+    incomeStatementTitle: string;
+    revenuesHeading: string;
+    expensesHeading: string;
+    totalRevenueLabel: string;
+    totalExpenseLabel: string;
+    netIncomeLabel: string;
+    netLossLabel: string;
+    equityStatementTitle: string;
+    capitalContributedLabel: string;
+    drawingsLabel: string;
+    endingEquityLabel: string;
+    balanceSheetTitle: string;
+    assetsHeading: string;
+    liabilitiesHeading: string;
+    equityHeading: string;
+    totalAssetsLabel: string;
+    totalLiabilitiesLabel: string;
+    totalLiabEquityLabel: string;
+    balanceParityOk: string;
+    balanceParityDiff: string;
+    noStatementActivity: string;
     ledgerTitle: string;
     ledgerDesc: string;
     dateLabel: string;
@@ -310,6 +392,33 @@ export interface TranslationBundle {
     languagePrefix: string;
     socialLabel: string;
   };
+  savePortfolio: {
+    triggerBtn: string;
+    savedBadge: string;
+    modalTitle: string;
+    modalSubtitle: string;
+    autoSaveNote: string;
+    lastSavedLabel: string;
+    notSavedYet: string;
+    saveLocalBtn: string;
+    saveLocalDesc: string;
+    exportJsonBtn: string;
+    exportJsonDesc: string;
+    importJsonBtn: string;
+    importJsonDesc: string;
+    exportHtmlBtn: string;
+    exportHtmlDesc: string;
+    exportPdfBtn: string;
+    exportPdfDesc: string;
+    printPdfBtn: string;
+    statusSavedLocal: string;
+    statusExportedJson: string;
+    statusExportedHtml: string;
+    statusExportedPdf: string;
+    statusImportedOk: string;
+    statusImportError: string;
+    closeBtn: string;
+  };
 }
 
 export const translations: Record<SupportedLanguage, TranslationBundle> = {
@@ -357,6 +466,11 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
         'Universitas Komputama Cilacap',
         'SMKN Karangpucung',
       ],
+      cvBoxTitle: 'Unduh CV & Portofolio Lengkap (PDF)',
+      cvBoxSubtitle: 'Simpan dokumen CV profesional berisi profil akademik, pendidikan, keahlian, proyek, dan sertifikat Salwa Jihan Aulia secara offline.',
+      cvBoxBtn: 'Unduh CV PDF',
+      cvBoxGenerating: 'Menyiapkan PDF...',
+      cvBoxDone: 'CV PDF Diunduh',
     },
     about: {
       kicker: '01. Tentang Saya',
@@ -491,10 +605,16 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
       editBtn: 'Edit',
       categoryLabels: {
         Semua: 'Semua',
-        'Sistem & Akuntansi': 'Sistem & Akuntansi',
-        'Kajian Akademik': 'Kajian Akademik',
+        'Sistem Keuangan': 'Sistem Keuangan',
+        'Analisis Data': 'Analisis Data',
         'Pengembangan Web': 'Pengembangan Web',
+        'Kajian Akademik': 'Kajian Akademik',
       },
+      searchPlaceholder: 'Cari proyek atau tools (mis. Excel, SAK ETAP, React)...',
+      resetFilterBtn: 'Reset Filter',
+      emptyFilterMsg: 'Tidak ada proyek yang cocok dengan kategori atau kata kunci ini.',
+      showingPrefix: 'Menampilkan',
+      showingSuffix: 'proyek',
       viewDetail: 'Lihat Detail Proyek',
       tabOverview: 'Ringkasan Proyek',
       tabPrinciples: 'Pilar Etika Informasi Islam',
@@ -511,7 +631,7 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
           id: 'sistem-informasi-akuntansi',
           title: 'Perancangan Alur Sistem Informasi Akuntansi (SIA)',
           subtitle: 'Integrasi Proses Bisnis Akuntansi ke dalam Alur Kerja Aplikasi Digital',
-          category: 'Sistem & Akuntansi',
+          category: 'Sistem Keuangan',
           course: 'Pengembangan Kompetensi SIA',
           year: '2026',
           role: 'Perancang Alur Sistem',
@@ -537,7 +657,7 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
           id: 'spreadsheet-audit-finansial',
           title: 'Pembukuan Jurnal, Rekonsiliasi & Audit Data Spreadsheet',
           subtitle: 'Pengolahan Data Keuangan Terstruktur Berbasis Aplikasi Pengolah Angka',
-          category: 'Sistem & Akuntansi',
+          category: 'Analisis Data',
           course: 'Studi Keahlian Akuntansi',
           year: 'SMKN Karangpucung',
           role: 'Penyusun Laporan & Auditor Data',
@@ -811,6 +931,11 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
       prevDoc: 'Sebelumnya',
       nextDoc: 'Berikutnya',
       docCounterLabel: 'Sertifikat',
+      galleryStageKicker: 'Pameran Sertifikat 3D Interaktif',
+      galleryStageHint: 'Arahkan kursor atau geser untuk menjelajahi bingkai sertifikat asli',
+      prevSlide: 'Geser Sebelumnya',
+      nextSlide: 'Geser Berikutnya',
+      tapHint: 'Ketuk sertifikat untuk melihat ukuran penuh',
       items: [
         {
           id: 'ach-bnsp',
@@ -1000,9 +1125,9 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
     },
     apps: {
       kicker: '05. Aplikasi Interaktif & PWA',
-      title: 'Aplikasi Sistem Informasi Akuntansi',
+      title: 'Sistem Informasi Akuntansi & Keuangan Lembaga',
       subtitle:
-        'Implementasi langsung integrasi ilmu Akuntansi dan Sistem Informasi dalam bentuk aplikasi web interaktif, sekaligus dapat dipasang langsung di perangkat Anda (PWA).',
+        'Aplikasi gabungan Sistem Informasi dengan Akuntansi dan Keuangan Lembaga: mulai dari alur otorisasi voucher, kontrol anggaran, audit trail, hingga Jurnal Umum & Laporan Keuangan SAK ETAP.',
       pwaInstallBtn: 'Pasang Aplikasi',
       pwaInstalledLabel: 'Aplikasi Terpasang',
       pwaGuideTitle: 'Pasang sebagai Aplikasi',
@@ -1011,8 +1136,81 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
       pwaBrowserGuideBody:
         'Buka menu browser (ikon titik tiga / alamat URL) lalu pilih "Install App" atau "Pasang Aplikasi" untuk mengakses portofolio & alat akuntansi ini secara offline.',
       offlineBanner: 'Mode Offline — Menggunakan data cache lokal.',
+      tabInstitution: 'SI Keuangan Lembaga',
+      tabReports: 'Laporan Keuangan',
       tabLedger: 'Jurnal Umum & Neraca',
       tabBep: 'Kalkulator Analisis BEP',
+      instTitle: 'Sistem Informasi Akuntansi & Keuangan Lembaga',
+      instDesc:
+        'Integrasi alur otorisasi sistem informasi (pengajuan voucher, kontrol peran, audit trail) dengan pembukuan SAK ETAP dan realisasi pagu anggaran lembaga secara real-time.',
+      instRoleLabel: 'Peran Akses Sistem (RBAC)',
+      instRoles: {
+        staff: 'Staf Keuangan',
+        auditor: 'Auditor Internal',
+        leader: 'Pimpinan Lembaga',
+      },
+      instCashBalanceLabel: 'Saldo Kas Lembaga',
+      instReceivableLabel: 'Pembiayaan / Piutang',
+      instBudgetUsageLabel: 'Serapan Anggaran',
+      instAuditStatusLabel: 'Integritas Audit',
+      instBudgetHeading: 'Pagu & Realisasi Anggaran Lembaga',
+      instBudgetLimitLabel: 'Pagu Anggaran',
+      instBudgetRealizedLabel: 'Realisasi',
+      instBudgetStatusOk: 'Dalam Batas',
+      instBudgetStatusWarn: 'Mendekati Pagu',
+      instBudgetStatusOver: 'Melebihi Pagu',
+      instBudgetOpsLabel: 'Operasional & Utilitas Kantor',
+      instBudgetEquipLabel: 'Pengadaan Perlengkapan & Sistem',
+      instBudgetLendingLabel: 'Penyaluran Pembiayaan Anggota',
+      instSubmitHeading: 'Pengajuan Voucher Transaksi Lembaga',
+      instUnitLabel: 'Unit / Divisi',
+      instTypeLabel: 'Jenis Transaksi Lembaga',
+      instTypeDeposit: 'Penerimaan Simpanan / Dana Masuk',
+      instTypeFee: 'Pendapatan Jasa & Administrasi',
+      instTypeLending: 'Penyaluran Pembiayaan Anggota',
+      instTypeExpense: 'Belanja Operasional Lembaga',
+      instTypePayDebt: 'Pelunasan Utang / Kewajiban',
+      instSubmitBtn: 'Ajukan Voucher',
+      instQueueHeading: 'Antrean Verifikasi & Posting Otomatis ke Jurnal',
+      instApprovePostBtn: 'Setujui & Posting Jurnal',
+      instRejectBtn: 'Tolak',
+      instStatusPending: 'Menunggu Verifikasi',
+      instStatusPosted: 'Terposting ke Jurnal',
+      instStatusRejected: 'Ditolak',
+      instAuditTrailHeading: 'Audit Trail Sistem Informasi',
+      instExportAuditBtn: 'Unduh Log Audit CSV',
+      instViewReportsBtn: 'Lihat di Laporan Keuangan',
+      instEmptyQueue: 'Belum ada pengajuan voucher lembaga.',
+      reportsTitle: 'Aplikasi Penyusunan Laporan Keuangan (SAK ETAP)',
+      reportsDesc:
+        'Laporan Laba Rugi, Perubahan Ekuitas, dan Neraca Posisi Keuangan dihasilkan otomatis secara real-time dari catatan transaksi jurnal Anda.',
+      entityLabel: 'Nama Entitas / Usaha',
+      periodLabel: 'Periode Pelaporan',
+      exportReportCsvBtn: 'Unduh Laporan CSV',
+      quickAddBtn: 'Catat Transaksi Cepat',
+      closeQuickAddBtn: 'Tutup Input',
+      openLedgerBtn: 'Kelola di Jurnal Umum',
+      incomeStatementTitle: '1. Laporan Laba Rugi',
+      revenuesHeading: 'Pendapatan Usaha',
+      expensesHeading: 'Beban Operasional & Usaha',
+      totalRevenueLabel: 'Total Pendapatan',
+      totalExpenseLabel: 'Total Beban',
+      netIncomeLabel: 'Laba Bersih Periode Berjalan',
+      netLossLabel: 'Rugi Bersih Periode Berjalan',
+      equityStatementTitle: '2. Laporan Perubahan Ekuitas',
+      capitalContributedLabel: 'Modal Disetor Pemilik',
+      drawingsLabel: 'Prive / Pengambilan Pemilik',
+      endingEquityLabel: 'Modal Akhir Pemilik',
+      balanceSheetTitle: '3. Laporan Posisi Keuangan (Neraca)',
+      assetsHeading: 'Aset (Harta)',
+      liabilitiesHeading: 'Liabilitas (Kewajiban)',
+      equityHeading: 'Ekuitas (Modal Akhir)',
+      totalAssetsLabel: 'Total Aset',
+      totalLiabilitiesLabel: 'Total Liabilitas',
+      totalLiabEquityLabel: 'Total Liabilitas & Ekuitas',
+      balanceParityOk: 'Neraca Seimbang (Aset = Liabilitas + Ekuitas)',
+      balanceParityDiff: 'Selisih Neraca Terdeteksi',
+      noStatementActivity: 'Belum ada transaksi tercatat pada akun kelompok ini.',
       ledgerTitle: 'Pencatatan Jurnal Umum Sederhana (SAK ETAP)',
       ledgerDesc:
         'Catat transaksi berpasangan Debit & Kredit, pantau keseimbangan neraca secara real-time, lalu ekspor ke berkas CSV.',
@@ -1079,6 +1277,34 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
       languagePrefix: 'Bahasa:',
       socialLabel: 'Terhubung:',
     },
+    savePortfolio: {
+      triggerBtn: 'Simpan Portofolio',
+      savedBadge: 'Tersimpan',
+      modalTitle: 'Simpan & Cadangkan Portofolio',
+      modalSubtitle:
+        'Seluruh perubahan keahlian, proyek, pengalaman, sertifikat, kontak, dan data akuntansi tersimpan otomatis di browser. Anda juga dapat menyimpannya sebagai berkas di perangkat.',
+      autoSaveNote: 'Penyimpanan Lokal Aktif',
+      lastSavedLabel: 'Terakhir disimpan:',
+      notSavedYet: 'Belum ada snapshot manual',
+      saveLocalBtn: 'Simpan Snapshot Sekarang',
+      saveLocalDesc: 'Pastikan seluruh perubahan portofolio tersimpan aman di penyimpanan perangkat ini.',
+      exportJsonBtn: 'Unduh File Backup (.json)',
+      exportJsonDesc: 'Simpan salinan lengkap data portofolio agar bisa dibuka atau dipulihkan kapan saja.',
+      importJsonBtn: 'Muat File Backup (.json)',
+      importJsonDesc: 'Pulihkan kembali data portofolio dari berkas cadangan .json yang pernah disimpan.',
+      exportHtmlBtn: 'Simpan Dokumen Offline (.html)',
+      exportHtmlDesc: 'Unduh versi portofolio siap baca tanpa koneksi internet di perangkat mana pun.',
+      exportPdfBtn: 'Unduh CV & Portofolio (.pdf)',
+      exportPdfDesc: 'Buat berkas PDF siap cetak dan simpan secara offline di perangkat Anda.',
+      printPdfBtn: 'Cetak / Simpan PDF',
+      statusSavedLocal: 'Portofolio berhasil disimpan ke penyimpanan lokal browser.',
+      statusExportedJson: 'File backup portofolio (.json) berhasil diunduh ke perangkat Anda.',
+      statusExportedHtml: 'Dokumen offline portofolio (.html) berhasil disimpan ke perangkat Anda.',
+      statusExportedPdf: 'Dokumen CV & Portofolio (.pdf) berhasil diunduh ke perangkat Anda.',
+      statusImportedOk: 'Data portofolio berhasil dipulihkan! Memuat ulang tampilan...',
+      statusImportError: 'Format berkas tidak valid. Gunakan berkas backup .json yang sesuai.',
+      closeBtn: 'Tutup',
+    },
   },
 
   en: {
@@ -1125,6 +1351,11 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
         'Universitas Komputama Cilacap',
         'SMKN Karangpucung',
       ],
+      cvBoxTitle: 'Download Full CV & Portfolio (PDF)',
+      cvBoxSubtitle: 'Save a formatted offline PDF document featuring academic background, skills, projects, and verified certificates.',
+      cvBoxBtn: 'Download CV PDF',
+      cvBoxGenerating: 'Generating PDF...',
+      cvBoxDone: 'CV PDF Downloaded',
     },
     about: {
       kicker: '01. About Me',
@@ -1259,10 +1490,16 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
       editBtn: 'Edit',
       categoryLabels: {
         Semua: 'All',
-        'Sistem & Akuntansi': 'Systems & Accounting',
-        'Kajian Akademik': 'Academic Research',
+        'Sistem Keuangan': 'Financial Systems',
+        'Analisis Data': 'Data Analysis',
         'Pengembangan Web': 'Web Development',
+        'Kajian Akademik': 'Academic Research',
       },
+      searchPlaceholder: 'Search projects or tools (e.g. Excel, SAK ETAP, React)...',
+      resetFilterBtn: 'Reset Filter',
+      emptyFilterMsg: 'No projects match the selected category or search query.',
+      showingPrefix: 'Showing',
+      showingSuffix: 'projects',
       viewDetail: 'View Project Details',
       tabOverview: 'Project Overview',
       tabPrinciples: 'Islamic Information Ethics',
@@ -1279,7 +1516,7 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
           id: 'sistem-informasi-akuntansi',
           title: 'Accounting Information System (AIS) Workflow Design',
           subtitle: 'Integrating Accounting Business Processes into Digital Application Workflows',
-          category: 'Sistem & Akuntansi',
+          category: 'Sistem Keuangan',
           course: 'AIS Competency Development',
           year: '2026',
           role: 'Systems Workflow Designer',
@@ -1305,7 +1542,7 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
           id: 'spreadsheet-audit-finansial',
           title: 'Journal Bookkeeping, Reconciliation & Spreadsheet Audit',
           subtitle: 'Structured Financial Data Processing Using Spreadsheet Tools',
-          category: 'Sistem & Akuntansi',
+          category: 'Analisis Data',
           course: 'Vocational Accounting Study',
           year: 'SMKN Karangpucung',
           role: 'Financial Preparer & Data Auditor',
@@ -1579,6 +1816,11 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
       prevDoc: 'Previous',
       nextDoc: 'Next',
       docCounterLabel: 'Certificate',
+      galleryStageKicker: 'Interactive 3D Certificate Showcase',
+      galleryStageHint: 'Move cursor or swipe to explore authentic certificate frames',
+      prevSlide: 'Previous Slide',
+      nextSlide: 'Next Slide',
+      tapHint: 'Tap certificate to inspect full resolution',
       items: [
         {
           id: 'ach-bnsp',
@@ -1768,9 +2010,9 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
     },
     apps: {
       kicker: '05. Interactive Apps & PWA',
-      title: 'Accounting Information Systems Apps',
+      title: 'Institutional Finance & Accounting IS',
       subtitle:
-        'A hands-on bridge between Accounting discipline and Information Systems—usable directly in your browser and installable as a standalone Progressive Web App.',
+        'An integrated Information Systems, Accounting, and Institutional Finance workspace—connecting voucher authorization, budget tracking, and audit trails with automated SAK ETAP financial statements.',
       pwaInstallBtn: 'Install App',
       pwaInstalledLabel: 'App Installed',
       pwaGuideTitle: 'Install as App',
@@ -1779,8 +2021,81 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
       pwaBrowserGuideBody:
         'Open your browser menu (or address bar install icon) and select "Install App" to run this portfolio & accounting toolkit offline.',
       offlineBanner: 'Offline Mode — Using cached local data.',
+      tabInstitution: 'Institutional Finance IS',
+      tabReports: 'Financial Statements',
       tabLedger: 'General Journal Ledger',
       tabBep: 'Break-Even Calculator',
+      instTitle: 'Integrated Institutional Finance & Accounting Information System',
+      instDesc:
+        'Combines information systems controls (voucher workflow, role access, and audit logging) with SAK ETAP double-entry posting and live institutional budget tracking.',
+      instRoleLabel: 'System Access Role (RBAC)',
+      instRoles: {
+        staff: 'Finance Staff',
+        auditor: 'Internal Auditor',
+        leader: 'Institution Lead',
+      },
+      instCashBalanceLabel: 'Institutional Cash',
+      instReceivableLabel: 'Member Financing / AR',
+      instBudgetUsageLabel: 'Budget Utilization',
+      instAuditStatusLabel: 'Audit Integrity',
+      instBudgetHeading: 'Institutional Budget Ceiling vs Realization',
+      instBudgetLimitLabel: 'Budget Ceiling',
+      instBudgetRealizedLabel: 'Realized',
+      instBudgetStatusOk: 'Within Limit',
+      instBudgetStatusWarn: 'Near Ceiling',
+      instBudgetStatusOver: 'Over Budget',
+      instBudgetOpsLabel: 'Office Operations & Utilities',
+      instBudgetEquipLabel: 'Supplies & Systems Procurement',
+      instBudgetLendingLabel: 'Member Financing Disbursement',
+      instSubmitHeading: 'Institutional Transaction Voucher Submission',
+      instUnitLabel: 'Unit / Division',
+      instTypeLabel: 'Transaction Category',
+      instTypeDeposit: 'Member Deposit / Fund Inflow',
+      instTypeFee: 'Service & Admin Revenue',
+      instTypeLending: 'Member Financing Disbursement',
+      instTypeExpense: 'Institutional Operating Expense',
+      instTypePayDebt: 'Liability / Debt Settlement',
+      instSubmitBtn: 'Submit Voucher',
+      instQueueHeading: 'Verification Queue & Automated Journal Posting',
+      instApprovePostBtn: 'Approve & Post Journal',
+      instRejectBtn: 'Reject',
+      instStatusPending: 'Pending Verification',
+      instStatusPosted: 'Posted to Journal',
+      instStatusRejected: 'Rejected',
+      instAuditTrailHeading: 'Information System Audit Trail',
+      instExportAuditBtn: 'Export Audit Log CSV',
+      instViewReportsBtn: 'View in Financial Statements',
+      instEmptyQueue: 'No institutional voucher requests yet.',
+      reportsTitle: 'Automated Financial Statements (SAK ETAP)',
+      reportsDesc:
+        'Income Statement, Statement of Changes in Equity, and Balance Sheet generated in real time directly from your recorded journal entries.',
+      entityLabel: 'Entity / Business Name',
+      periodLabel: 'Reporting Period',
+      exportReportCsvBtn: 'Export Report CSV',
+      quickAddBtn: 'Quick Record Entry',
+      closeQuickAddBtn: 'Close Entry Form',
+      openLedgerBtn: 'Manage in Journal',
+      incomeStatementTitle: '1. Income Statement',
+      revenuesHeading: 'Operating Revenues',
+      expensesHeading: 'Operating Expenses',
+      totalRevenueLabel: 'Total Revenues',
+      totalExpenseLabel: 'Total Expenses',
+      netIncomeLabel: 'Net Income',
+      netLossLabel: 'Net Loss',
+      equityStatementTitle: '2. Statement of Changes in Equity',
+      capitalContributedLabel: 'Owner Contributed Capital',
+      drawingsLabel: 'Owner Drawings',
+      endingEquityLabel: 'Ending Owner Equity',
+      balanceSheetTitle: '3. Statement of Financial Position (Balance Sheet)',
+      assetsHeading: 'Assets',
+      liabilitiesHeading: 'Liabilities',
+      equityHeading: 'Equity (Ending Capital)',
+      totalAssetsLabel: 'Total Assets',
+      totalLiabilitiesLabel: 'Total Liabilities',
+      totalLiabEquityLabel: 'Total Liabilities & Equity',
+      balanceParityOk: 'Balance Sheet Balanced (Assets = Liabilities + Equity)',
+      balanceParityDiff: 'Balance Sheet Discrepancy Detected',
+      noStatementActivity: 'No recorded activity in this account group yet.',
       ledgerTitle: 'Double-Entry General Journal (SAK ETAP)',
       ledgerDesc:
         'Record paired Debit and Credit entries, verify live trial-balance parity, and export records cleanly to CSV.',
@@ -1847,6 +2162,34 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
       languagePrefix: 'Language:',
       socialLabel: 'Connect:',
     },
+    savePortfolio: {
+      triggerBtn: 'Save Portfolio',
+      savedBadge: 'Saved',
+      modalTitle: 'Save & Back Up Portfolio',
+      modalSubtitle:
+        'All edits to skills, projects, experience, certificates, contacts, and accounting records are saved automatically in your browser. You can also save portable files to your device.',
+      autoSaveNote: 'Local Storage Active',
+      lastSavedLabel: 'Last saved:',
+      notSavedYet: 'No manual snapshot yet',
+      saveLocalBtn: 'Save Snapshot Now',
+      saveLocalDesc: 'Confirm and record a save checkpoint for all portfolio customizations on this device.',
+      exportJsonBtn: 'Download Backup File (.json)',
+      exportJsonDesc: 'Save a complete portable backup of your portfolio data to transfer or restore anytime.',
+      importJsonBtn: 'Restore Backup File (.json)',
+      importJsonDesc: 'Load a previously exported .json portfolio backup to restore your custom data.',
+      exportHtmlBtn: 'Save Offline Document (.html)',
+      exportHtmlDesc: 'Download a self-contained offline portfolio summary readable in any browser.',
+      exportPdfBtn: 'Download CV & Portfolio (.pdf)',
+      exportPdfDesc: 'Generate a clean offline PDF resume document saved directly to your device.',
+      printPdfBtn: 'Print / Save PDF',
+      statusSavedLocal: 'Portfolio successfully saved to local browser storage.',
+      statusExportedJson: 'Portfolio backup (.json) downloaded to your device.',
+      statusExportedHtml: 'Offline portfolio document (.html) saved to your device.',
+      statusExportedPdf: 'CV & Portfolio PDF (.pdf) downloaded to your device.',
+      statusImportedOk: 'Portfolio data restored! Refreshing view...',
+      statusImportError: 'Invalid backup file. Please choose a valid portfolio .json file.',
+      closeBtn: 'Close',
+    },
   },
 
   ar: {
@@ -1893,6 +2236,11 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
         'Universitas Komputama Cilacap',
         'SMKN Karangpucung',
       ],
+      cvBoxTitle: 'Tahmil as-Sirah adz-Dzatiyyah (PDF)',
+      cvBoxSubtitle: 'Ihfazh nuskhah PDF rasmiah min as-sirah adz-dzatiyyah wa malaff al-a‘mal bidun ittishal.',
+      cvBoxBtn: 'Tahmil CV PDF',
+      cvBoxGenerating: 'Jari al-I‘dad...',
+      cvBoxDone: 'Tamma at-Tahmil',
     },
     about: {
       kicker: '01. Nubdzah ‘Anni',
@@ -2027,10 +2375,16 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
       editBtn: 'Ta‘dil',
       categoryLabels: {
         Semua: 'Al-Kull',
-        'Sistem & Akuntansi': 'An-Nuzhum wa al-Muhasabah',
-        'Kajian Akademik': 'Ad-Dirasat al-Akadimiyyah',
+        'Sistem Keuangan': 'An-Nuzhum al-Maliyyah',
+        'Analisis Data': 'Tahlil al-Bayanat',
         'Pengembangan Web': 'Tathwir al-Web',
+        'Kajian Akademik': 'Ad-Dirasat al-Akadimiyyah',
       },
+      searchPlaceholder: 'Ibhath ‘an masyru‘ aw adah (mitsal: Excel, React)...',
+      resetFilterBtn: 'I‘adah at-Tashfiyah',
+      emptyFilterMsg: 'La tujad masyari‘ muthabaqah li hadhihi at-tashfiyah.',
+      showingPrefix: '‘Ardh',
+      showingSuffix: 'masyari‘',
       viewDetail: '‘Ardh Tafashil al-Masyru‘',
       tabOverview: 'Mulakhkhash al-Masyru‘',
       tabPrinciples: 'Raka’iz Akhlaqiyyat al-Ma‘lumat al-Islamiyyah',
@@ -2047,7 +2401,7 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
           id: 'sistem-informasi-akuntansi',
           title: 'Tashmim Masar ‘Amal Nuzhum al-Ma‘lumat al-Muhasabiyyah (SIA)',
           subtitle: 'Damj al-‘Amaliyyat al-Muhasabiyyah dhimna Masarat at-Tathbiqat ar-Raqmiyyah',
-          category: 'Sistem & Akuntansi',
+          category: 'Sistem Keuangan',
           course: 'Tathwir Kafa’at Nuzhum al-Muhasabah',
           year: '2026',
           role: 'Mushammimah Tadaffuq an-Nuzhum',
@@ -2073,7 +2427,7 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
           id: 'spreadsheet-audit-finansial',
           title: 'Mask ad-Dafatir wa al-Muthabaqah wa Tadqiq al-Jadawil al-Maliyyah',
           subtitle: 'Mu‘alajah al-Bayanat al-Maliyyah al-Munazzhamah bi Istikhdam al-Jadawil',
-          category: 'Sistem & Akuntansi',
+          category: 'Analisis Data',
           course: 'Ad-Dirasah al-Mihaniyyah li al-Muhasabah',
           year: 'SMKN Karangpucung',
           role: 'Mu‘iddah Taqarir wa Mudaqqiqah Bayanat',
@@ -2347,6 +2701,11 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
       prevDoc: 'As-Sabiq',
       nextDoc: 'At-Tali',
       docCounterLabel: 'Syahadah',
+      galleryStageKicker: 'Ma‘ridh asy-Syahadat ats-Tsulatsi al-Ab‘ad',
+      galleryStageHint: 'Harrik al-mu’asysyir aw ishab li istiksyaf asy-syahadat al-ashliyyah',
+      prevSlide: 'As-Sabiq',
+      nextSlide: 'At-Tali',
+      tapHint: 'Inqur lil-‘ardh al-kamil',
       items: [
         {
           id: 'ach-bnsp',
@@ -2536,9 +2895,9 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
     },
     apps: {
       kicker: '05. At-Tathbiqat at-Tafa‘uliyyah',
-      title: 'Tathbiqat Nuzhum al-Ma‘lumat al-Muhasabiyyah',
+      title: 'Nizam al-Ma‘lumat wa Maliyyat al-Mu’assasah',
       subtitle:
-        'Tathbiq ‘amali yarbithu bayna al-muhasabah wa nuzhum al-ma‘lumat, ma‘a imkaniyyah tatsbit al-mawqi‘ ka tathbiq mustaqill (PWA).',
+        'Tathbiq mutakamil yarbithu bayna nuzhum al-ma‘lumat wa al-muhasabah wa maliyyat al-mu’assasah: idarah al-mizaniyyah, i‘timad al-mustanadat, sijill al-muraqabah, wa al-Qawa’im al-Maliyyah (SAK ETAP).',
       pwaInstallBtn: 'Tatsbit at-Tathbiq',
       pwaInstalledLabel: 'Tamma at-Tatsbit',
       pwaGuideTitle: 'Tatsbit ka Tathbiq',
@@ -2547,8 +2906,81 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
       pwaBrowserGuideBody:
         'Iftah qa’imah al-mutashaffih wa ikhtar "Install App" li tashghil hadha al-malaff bidun ittisal.',
       offlineBanner: 'Wadh‘ Bidun Ittishal — Istikhdam al-bayanat al-mahalli.',
+      tabInstitution: 'Nizam Maliyyat al-Mu’assasah',
+      tabReports: 'Al-Qawa’im al-Maliyyah',
       tabLedger: 'Daftar al-Yawmiyyah',
       tabBep: 'Hasibah Nuqthah at-Ta‘adul',
+      instTitle: 'Nizam Ma‘lumat al-Muhasabah wa Maliyyat al-Mu’assasah',
+      instDesc:
+        'Yajma‘ bayna dawabith nuzhum al-ma‘lumat (i‘timad as-sanadat, salahiyyat al-adwar, wa sijill at-tadqiq) ma‘a at-tarhil at-tilqa’i ila SAK ETAP.',
+      instRoleLabel: 'Dawr al-Wushul (RBAC)',
+      instRoles: {
+        staff: 'Muwazhaf Mali',
+        auditor: 'Muraqib Dakhili',
+        leader: 'Ra’is al-Mu’assasah',
+      },
+      instCashBalanceLabel: 'Rashid an-Naqd',
+      instReceivableLabel: 'At-Tamwil wa adz-Dzimam',
+      instBudgetUsageLabel: 'Istihlak al-Mizaniyyah',
+      instAuditStatusLabel: 'Salamah at-Tadqiq',
+      instBudgetHeading: 'Saqf al-Mizaniyyah muqabil at-Tanfidz',
+      instBudgetLimitLabel: 'Saqf al-Mizaniyyah',
+      instBudgetRealizedLabel: 'Al-Munaffadz',
+      instBudgetStatusOk: 'Dhimna al-Hadd',
+      instBudgetStatusWarn: 'Qarib min as-Saqf',
+      instBudgetStatusOver: 'Tajawuz al-Mizaniyyah',
+      instBudgetOpsLabel: 'At-Tasyghil wa al-Marafiq',
+      instBudgetEquipLabel: 'Tajhizat wa Anzhimah',
+      instBudgetLendingLabel: 'Tamwil al-A‘dha’',
+      instSubmitHeading: 'Taqdim Sanad Mu‘amalah Mu’assasah',
+      instUnitLabel: 'Al-Qism / al-Wahdah',
+      instTypeLabel: 'Naw‘ al-Mu‘amalah',
+      instTypeDeposit: 'Ida‘ Wada’i‘ / Taduffuq Dakhili',
+      instTypeFee: 'Iradat Khadamat wa Idarah',
+      instTypeLending: 'Sharf Tamwil al-A‘dha’',
+      instTypeExpense: 'Masharif Tasyghiliyyah',
+      instTypePayDebt: 'Sadad Iltizamat / Duyun',
+      instSubmitBtn: 'Taqdim as-Sanad',
+      instQueueHeading: 'Qa’imah at-Tahaqquq wa at-Tarhil at-Tilqa’i',
+      instApprovePostBtn: 'Muwafaqah wa Tarhil',
+      instRejectBtn: 'Rafdh',
+      instStatusPending: 'Qayd al-Muraja‘ah',
+      instStatusPosted: 'Murahhal li al-Yawmiyyah',
+      instStatusRejected: 'Marfudh',
+      instAuditTrailHeading: 'Sijill at-Tadqiq li Nizam al-Ma‘lumat',
+      instExportAuditBtn: 'Tashdir Sijill at-Tadqiq CSV',
+      instViewReportsBtn: '‘Ardh fi al-Qawa’im al-Maliyyah',
+      instEmptyQueue: 'La tujad sanadat muqaddamah ba‘d.',
+      reportsTitle: 'Tathbiq I‘dad al-Qawa’im al-Maliyyah (SAK ETAP)',
+      reportsDesc:
+        'Yatimm i‘dad Qa’imah ad-Dakhl, Taghayyur al-Mulkiyyah, wa al-Mizaniyyah tilqa’iyyan min quyud al-yawmiyyah.',
+      entityLabel: 'Ism al-Mu’assasah',
+      periodLabel: 'Fatrah at-Taqrir',
+      exportReportCsvBtn: 'Tashdir at-Taqrir CSV',
+      quickAddBtn: 'Idhafah Mu‘amalah Sari‘ah',
+      closeQuickAddBtn: 'Ighlaq al-Idhkhāl',
+      openLedgerBtn: 'Idarah fi al-Yawmiyyah',
+      incomeStatementTitle: '1. Qa’imah al-Arbah wa al-Khasa’ir',
+      revenuesHeading: 'Al-Iradat',
+      expensesHeading: 'Al-Masharif at-Tasyghiliyyah',
+      totalRevenueLabel: 'Majmu‘ al-Iradat',
+      totalExpenseLabel: 'Majmu‘ al-Masharif',
+      netIncomeLabel: 'Shafi ar-Ribh',
+      netLossLabel: 'Shafi al-Khasarah',
+      equityStatementTitle: '2. Qa’imah at-Taghayyur fi Huquq al-Mulkiyyah',
+      capitalContributedLabel: 'Ra’s al-Mal al-Mudaf',
+      drawingsLabel: 'Al-Mashubat asy-Syakhshiyyah',
+      endingEquityLabel: 'Ra’s al-Mal al-Khitami',
+      balanceSheetTitle: '3. Qa’imah al-Markaz al-Mali (Al-Mizaniyyah)',
+      assetsHeading: 'Al-Ushul',
+      liabilitiesHeading: 'Al-Iltizamat',
+      equityHeading: 'Huquq al-Mulkiyyah',
+      totalAssetsLabel: 'Majmu‘ al-Ushul',
+      totalLiabilitiesLabel: 'Majmu‘ al-Iltizamat',
+      totalLiabEquityLabel: 'Majmu‘ al-Iltizamat wa al-Mulkiyyah',
+      balanceParityOk: 'Al-Mizaniyyah Mutawazinah (Al-Ushul = Al-Iltizamat + al-Mulkiyyah)',
+      balanceParityDiff: 'Wujida Farq fi at-Tawazun',
+      noStatementActivity: 'La tujad harakah fi hadhihi al-hisabat ba‘d.',
       ledgerTitle: 'Daftar al-Qayd al-Muhasabi (SAK ETAP)',
       ledgerDesc:
         'Sajjil al-quyud al-muzdawijah (Madin wa Da’in) wa tahaqqaq min tawazun al-mizan ma‘a tashdir CSV.',
@@ -2615,6 +3047,34 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
       languagePrefix: 'Al-Lughah:',
       socialLabel: 'Tawashul:',
     },
+    savePortfolio: {
+      triggerBtn: 'Hifzh al-Malaff',
+      savedBadge: 'Mahfuzh',
+      modalTitle: 'Hifzh wa Naskh Ihtiyathi lil-Malaff',
+      modalSubtitle:
+        'Jami‘ at-ta‘dilat fi al-maharat wa al-masyari‘ wa asy-syahadat wa al-hisabat mahfuzhah tilqa’iyyan fi al-mutashaffih, ma‘a imkaniyyah tahmiliha ka milaff.',
+      autoSaveNote: 'Al-Hifzh al-Mahalli Nashith',
+      lastSavedLabel: 'Akhir hifzh:',
+      notSavedYet: 'Lam yatimm al-hifzh al-yadawi ba‘d',
+      saveLocalBtn: 'Hifzh an-Nuskhah al-An',
+      saveLocalDesc: 'Ta’kid hifzh jami‘ bayanat al-malaff fi hadha al-jihaz.',
+      exportJsonBtn: 'Tahmil Milaff Ihtiyathi (.json)',
+      exportJsonDesc: 'Hifzh nuskhah kamilah li bayanatika lil-istirja‘ fi ayyi waqt.',
+      importJsonBtn: 'Istirja‘ min Milaff (.json)',
+      importJsonDesc: 'Tahmil bayanat al-malaff min milaff ihtiyathi mahfuzh musbaqan.',
+      exportHtmlBtn: 'Hifzh Watsiqah Bidun Ittishal (.html)',
+      exportHtmlDesc: 'Tahmil mulakhkhash al-malaff lil-qira’ah bidun internet.',
+      exportPdfBtn: 'Tahmil as-Sirah wa al-Malaff (.pdf)',
+      exportPdfDesc: 'Insyai milaff PDF kamil lil-qira’ah aw ath-thiba‘ah bidun internet.',
+      printPdfBtn: 'Thiba‘ah / Hifzh PDF',
+      statusSavedLocal: 'Tamma hifzh al-malaff bi najah fi al-mutashaffih.',
+      statusExportedJson: 'Tamma tahmil al-milaff al-ihtiyathi (.json).',
+      statusExportedHtml: 'Tamma hifzh al-watsiqah (.html) ‘ala jihazikum.',
+      statusExportedPdf: 'Tamma tahmil milaff PDF (.pdf) bi najah.',
+      statusImportedOk: 'Tamma istirja‘ al-bayanat! Jari at-tahdits...',
+      statusImportError: 'Shighah al-milaff ghayr shahihah.',
+      closeBtn: 'Ighlaq',
+    },
   },
 
   zh: {
@@ -2661,6 +3121,11 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
         'Universitas Komputama Cilacap',
         'SMKN Karangpucung',
       ],
+      cvBoxTitle: '下载完整简历与作品集 (PDF)',
+      cvBoxSubtitle: '一键将包含学历、技能、项目经验与官方证书的专业简历保存为离线 PDF 文档。',
+      cvBoxBtn: '下载 PDF 简历',
+      cvBoxGenerating: '正在生成 PDF...',
+      cvBoxDone: '已下载 PDF',
     },
     about: {
       kicker: '01. 关于我',
@@ -2795,10 +3260,16 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
       editBtn: '编辑',
       categoryLabels: {
         Semua: '全部',
-        'Sistem & Akuntansi': '系统与会计',
-        'Kajian Akademik': '学术研究',
+        'Sistem Keuangan': '财务系统',
+        'Analisis Data': '数据分析',
         'Pengembangan Web': 'Web 开发',
+        'Kajian Akademik': '学术研究',
       },
+      searchPlaceholder: '搜索项目名称或工具（如 Excel、SAK ETAP、React）...',
+      resetFilterBtn: '重置筛选',
+      emptyFilterMsg: '当前分类或关键词下暂无匹配项目。',
+      showingPrefix: '当前显示',
+      showingSuffix: '个项目',
       viewDetail: '查看项目详情',
       tabOverview: '项目概览',
       tabPrinciples: '伊斯兰信息伦理支柱',
@@ -2815,7 +3286,7 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
           id: 'sistem-informasi-akuntansi',
           title: '会计信息系统（SIA）业务流程设计',
           subtitle: '将财务会计流程整合至数字化应用工作流',
-          category: 'Sistem & Akuntansi',
+          category: 'Sistem Keuangan',
           course: 'SIA 专业能力拓展',
           year: '2026',
           role: '系统流程设计者',
@@ -2841,7 +3312,7 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
           id: 'spreadsheet-audit-finansial',
           title: '日记账簿记、对账核验与电子表格财务审计',
           subtitle: '基于电子表格工具的结构化财务数据处理',
-          category: 'Sistem & Akuntansi',
+          category: 'Analisis Data',
           course: '会计专业实训',
           year: 'SMKN Karangpucung',
           role: '报表编制与数据核验员',
@@ -3058,6 +3529,11 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
       prevDoc: '上一份',
       nextDoc: '下一份',
       docCounterLabel: '第',
+      galleryStageKicker: '3D 沉浸式证书展厅',
+      galleryStageHint: '移动鼠标或左右滑动以浏览装裱原件证书',
+      prevSlide: '上一页',
+      nextSlide: '下一页',
+      tapHint: '点击证书查看大图',
       items: [
         { id: 'ach-bnsp', title: '会计技术员职业能力认证证书（SAK ETAP 专项）', issuer: '印尼国家职业认证局 (BNSP) · LSP Teknisi Akuntansi', year: '2025年12月30日', category: 'Sertifikat', credentialNumber: 'No. 69200 3313 0062646 2025 · Reg. JAP 029 03609 2025', validUntil: '有效期 3 年', pdfPage: 1, certificateImage: '/assets/certificates/page-1.jpg', description: '通过国家级考核，获认具备依据 SAK ETAP 编制财务报表的会计技术员专业能力。' },
         { id: 'ach-toeic', title: 'TOEIC Prediction 英语能力成绩证书（总分 430）', issuer: 'American English Course · SMKN Karangpucung', year: '2026年02月03日', category: 'Sertifikat', credentialNumber: 'No. 482 / AMEC / II / 2026', validUntil: '听力 140 · 阅读 290', pdfPage: 4, certificateImage: '/assets/certificates/page-4.jpg', description: '在 SMKN Karangpucung 组织的 TOEIC 预测考试中取得总分 430 分。' },
@@ -3151,9 +3627,9 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
     },
     apps: {
       kicker: '05. 互动应用与 PWA',
-      title: '会计信息系统互动应用',
+      title: '机构财务信息与会计管理平台',
       subtitle:
-        '将会计专业知识与信息系统开发能力转化为可直接运行的互动应用，同时支持安装为独立桌面/手机应用（PWA）。',
+        '融合信息系统治理与机构会计实务的一体化应用：支持凭证审批流、机构预算限额控制、信息系统审计日志，并自动同步 SAK ETAP 日记账与财务报表。',
       pwaInstallBtn: '安装应用',
       pwaInstalledLabel: '应用已安装',
       pwaGuideTitle: '安装为本地应用',
@@ -3162,8 +3638,80 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
       pwaBrowserGuideBody:
         '打开浏览器菜单或地址栏安装图标，选择“安装应用”，即可在离线状态下随时访问作品集与财务工具。',
       offlineBanner: '离线模式 — 当前使用本地缓存数据。',
+      tabInstitution: '机构财务信息系统',
+      tabReports: '财务报表',
       tabLedger: '通用日记账与试算平衡',
       tabBep: '盈亏平衡计算器',
+      instTitle: '机构会计与财务信息集成系统',
+      instDesc:
+        '将信息系统控制（凭证审批流、角色权限、审计追踪）与 SAK ETAP 复式过账及机构预算执行监控实时打通。',
+      instRoleLabel: '系统访问角色 (RBAC)',
+      instRoles: {
+        staff: '财务专员',
+        auditor: '内部审计',
+        leader: '机构负责人',
+      },
+      instCashBalanceLabel: '机构现金余额',
+      instReceivableLabel: '成员融资与应收款',
+      instBudgetUsageLabel: '预算执行率',
+      instAuditStatusLabel: '审计一致性',
+      instBudgetHeading: '机构预算限额与实际执行对比',
+      instBudgetLimitLabel: '预算限额',
+      instBudgetRealizedLabel: '实际发生额',
+      instBudgetStatusOk: '额度正常',
+      instBudgetStatusWarn: '接近限额',
+      instBudgetStatusOver: '超出预算',
+      instBudgetOpsLabel: '办公运营与水电杂费',
+      instBudgetEquipLabel: '办公用品与系统采购',
+      instBudgetLendingLabel: '成员融资发放额度',
+      instSubmitHeading: '机构资金凭证提交',
+      instUnitLabel: '申请部门 / 科室',
+      instTypeLabel: '机构业务类型',
+      instTypeDeposit: '吸收存款 / 资金流入',
+      instTypeFee: '服务与管理费收入',
+      instTypeLending: '成员融资贷款发放',
+      instTypeExpense: '机构日常运营支出',
+      instTypePayDebt: '应付款项偿还',
+      instSubmitBtn: '提交凭证',
+      instQueueHeading: '信息系统核验队列与自动过账',
+      instApprovePostBtn: '批准并过账',
+      instRejectBtn: '驳回',
+      instStatusPending: '待核验',
+      instStatusPosted: '已过账至日记账',
+      instStatusRejected: '已驳回',
+      instAuditTrailHeading: '信息系统审计追踪日志',
+      instExportAuditBtn: '导出审计日志 CSV',
+      instViewReportsBtn: '查看财务报表联动结果',
+      instEmptyQueue: '暂无机构资金凭证申请。',
+      reportsTitle: '自动财务报表系统 (SAK ETAP)',
+      reportsDesc: '根据您录入的复式日记账分录，实时自动汇总生成利润表、所有者权益变动表与资产负债表。',
+      entityLabel: '企业 / 机构名称',
+      periodLabel: '会计期间',
+      exportReportCsvBtn: '导出财务报表 CSV',
+      quickAddBtn: '快速记账',
+      closeQuickAddBtn: '收起录入',
+      openLedgerBtn: '在日记账中管理',
+      incomeStatementTitle: '1. 利润表',
+      revenuesHeading: '营业收入',
+      expensesHeading: '营业费用与支出',
+      totalRevenueLabel: '收入合计',
+      totalExpenseLabel: '费用合计',
+      netIncomeLabel: '本期净利润',
+      netLossLabel: '本期净亏损',
+      equityStatementTitle: '2. 所有者权益变动表',
+      capitalContributedLabel: '实收资本',
+      drawingsLabel: '所有者提款',
+      endingEquityLabel: '期末所有者权益',
+      balanceSheetTitle: '3. 资产负债表 (财务状况表)',
+      assetsHeading: '资产',
+      liabilitiesHeading: '负债',
+      equityHeading: '所有者权益（期末资本）',
+      totalAssetsLabel: '资产总计',
+      totalLiabilitiesLabel: '负债合计',
+      totalLiabEquityLabel: '负债及所有者权益总计',
+      balanceParityOk: '资产负债表平衡（资产 = 负债 + 所有者权益）',
+      balanceParityDiff: '检测到报表试算差异',
+      noStatementActivity: '该科目类别暂无发生额。',
       ledgerTitle: '复式记账通用日记账 (SAK ETAP)',
       ledgerDesc: '录入借方与贷方分录，实时校验试算平衡状态，并支持一键导出 CSV 表格。',
       dateLabel: '日期',
@@ -3228,6 +3776,34 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
       languagePrefix: '语言：',
       socialLabel: '社交链接：',
     },
+    savePortfolio: {
+      triggerBtn: '保存作品集',
+      savedBadge: '已保存',
+      modalTitle: '保存与备份作品集',
+      modalSubtitle:
+        '您在技能、项目、经历、证书、联系方式及会计模块中的所有修改均会自动保存在浏览器本地，同时支持一键导出备份文件或离线文档。',
+      autoSaveNote: '本地自动保存已开启',
+      lastSavedLabel: '上次保存时间：',
+      notSavedYet: '尚未手动创建快照',
+      saveLocalBtn: '立即保存快照',
+      saveLocalDesc: '确认并将当前所有作品集编辑记录写入设备本地存储。',
+      exportJsonBtn: '下载备份文件 (.json)',
+      exportJsonDesc: '保存完整可迁移的作品集数据文件，随时在任意设备恢复。',
+      importJsonBtn: '从备份文件恢复 (.json)',
+      importJsonDesc: '导入先前保存的 .json 备份文件以恢复全部自定义内容。',
+      exportHtmlBtn: '保存离线文档 (.html)',
+      exportHtmlDesc: '生成可在无网络环境下直接打开阅读的独立作品集网页文件。',
+      exportPdfBtn: '下载简历与作品集 (.pdf)',
+      exportPdfDesc: '直接导出适合打印及离线阅览的标准 A4 PDF 文档。',
+      printPdfBtn: '打印 / 另存为 PDF',
+      statusSavedLocal: '作品集已成功保存至本地浏览器。',
+      statusExportedJson: '作品集备份文件 (.json) 已下载到您的设备。',
+      statusExportedHtml: '离线作品集文档 (.html) 已保存到您的设备。',
+      statusExportedPdf: 'PDF 简历与作品集文件 (.pdf) 已成功下载。',
+      statusImportedOk: '备份数据恢复成功！正在刷新页面...',
+      statusImportError: '文件格式无效，请选择有效的 .json 作品集备份文件。',
+      closeBtn: '关闭',
+    },
   },
 
   ja: {
@@ -3274,6 +3850,11 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
         'Universitas Komputama Cilacap',
         'SMKN Karangpucung',
       ],
+      cvBoxTitle: '履歴書・ポートフォリオ PDF ダウンロード',
+      cvBoxSubtitle: '学歴・スキル・実績・保有資格をまとめたオフライン閲覧用 PDF ドキュメントを保存できます。',
+      cvBoxBtn: 'CV PDF を保存',
+      cvBoxGenerating: 'PDF を生成中...',
+      cvBoxDone: '保存完了',
     },
     about: {
       kicker: '01. 自己紹介',
@@ -3408,10 +3989,16 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
       editBtn: '編集',
       categoryLabels: {
         Semua: 'すべて',
-        'Sistem & Akuntansi': 'システム・会計',
-        'Kajian Akademik': '学術研究',
+        'Sistem Keuangan': '財務システム',
+        'Analisis Data': 'データ分析',
         'Pengembangan Web': 'Web開発',
+        'Kajian Akademik': '学術研究',
       },
+      searchPlaceholder: 'プロジェクト名・ツールで検索（例: Excel, React）...',
+      resetFilterBtn: 'フィルターをリセット',
+      emptyFilterMsg: '条件に一致するプロジェクトが見つかりません。',
+      showingPrefix: '表示中:',
+      showingSuffix: '件',
       viewDetail: 'プロジェクト詳細を見る',
       tabOverview: 'プロジェクト概要',
       tabPrinciples: 'イスラム情報倫理の柱',
@@ -3428,7 +4015,7 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
           id: 'sistem-informasi-akuntansi',
           title: '会計情報システム (AIS) ワークフロー設計',
           subtitle: '会計業務プロセスのデジタルアプリケーションへの統合設計',
-          category: 'Sistem & Akuntansi',
+          category: 'Sistem Keuangan',
           course: 'AIS能力開発プロジェクト',
           year: '2026',
           role: 'システムフロー設計者',
@@ -3454,7 +4041,7 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
           id: 'spreadsheet-audit-finansial',
           title: '仕訳記帳・勘定照合・スプレッドシート監査',
           subtitle: '表計算ソフトによる構造化財務データ処理',
-          category: 'Sistem & Akuntansi',
+          category: 'Analisis Data',
           course: '会計専門実習',
           year: 'SMKN Karangpucung',
           role: '財務作成・データ監査担当',
@@ -3671,6 +4258,11 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
       prevDoc: '前へ',
       nextDoc: '次へ',
       docCounterLabel: '認定証',
+      galleryStageKicker: '3D インタラクティブ認定証ギャラリー',
+      galleryStageHint: 'カーソルを動かすかスワイプして原本フレームを閲覧できます',
+      prevSlide: '前へ',
+      nextSlide: '次へ',
+      tapHint: 'タップして高解像度表示',
       items: [
         { id: 'ach-bnsp', title: 'BNSP 国家技能認定証 — 会計技術者 (SAK ETAP)', issuer: 'インドネシア国家専門資格庁 (BNSP) · LSP Teknisi Akuntansi', year: '2025年12月30日', category: 'Sertifikat', credentialNumber: 'No. 69200 3313 0062646 2025 · Reg. JAP 029 03609 2025', validUntil: '有効期間 3年間', pdfPage: 1, certificateImage: '/assets/certificates/page-1.jpg', description: 'SAK ETAP準拠の財務諸表作成分野における会計技術者として国家認定を取得。' },
         { id: 'ach-toeic', title: 'TOEIC Prediction Test 修了認定証 (スコア 430)', issuer: 'American English Course (AMEC) · SMKN Karangpucung', year: '2026年2月3日', category: 'Sertifikat', credentialNumber: 'No. 482 / AMEC / II / 2026', validUntil: 'Listening 140 · Reading 290 (有効2年)', pdfPage: 4, certificateImage: '/assets/certificates/page-4.jpg', description: '国際試験機関認定センターによるTOEIC Predictionテストにて合計430点を取得。' },
@@ -3764,9 +4356,9 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
     },
     apps: {
       kicker: '05. 対話型アプリ & PWA',
-      title: '会計情報システム・インタラクティブアプリ',
+      title: '機関財務・会計情報システム統合アプリ',
       subtitle:
-        '会計実務と情報システム工学を組み合わせた実用Webアプリです。ブラウザ上で操作でき、PWAとして端末にインストールも可能です。',
+        '情報システム統制（伝票承認フロー・権限管理・監査証跡）と機関会計・予算管理を統合。承認された伝票はSAK ETAP仕訳帳・財務諸表へリアルタイム反映されます。',
       pwaInstallBtn: 'アプリをインストール',
       pwaInstalledLabel: 'インストール済み',
       pwaGuideTitle: 'アプリとしてインストール',
@@ -3775,8 +4367,80 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
       pwaBrowserGuideBody:
         'ブラウザメニューまたはアドレスバーのインストールアイコンから「アプリをインストール」を選択すると、オフラインでも利用できます。',
       offlineBanner: 'オフラインモード — ローカルキャッシュを表示中。',
+      tabInstitution: '機関財務システム',
+      tabReports: '財務諸表',
       tabLedger: '総仕訳帳 & 試算バランス',
       tabBep: '損益分岐点計算機',
+      instTitle: '統合型 機関会計・財務情報システム',
+      instDesc:
+        '情報システムのワークフロー管理（伝票起票・役割承認・監査ログ）と、SAK ETAP複式簿記および機関予算執行管理を一つの画面で連携します。',
+      instRoleLabel: 'システムアクセス権限 (RBAC)',
+      instRoles: {
+        staff: '財務担当',
+        auditor: '内部監査',
+        leader: '機関責任者',
+      },
+      instCashBalanceLabel: '機関現金残高',
+      instReceivableLabel: '融資・未収金残高',
+      instBudgetUsageLabel: '予算消化率',
+      instAuditStatusLabel: '監査整合性',
+      instBudgetHeading: '機関予算枠と実績執行状況',
+      instBudgetLimitLabel: '予算上限',
+      instBudgetRealizedLabel: '執行実績',
+      instBudgetStatusOk: '予算内',
+      instBudgetStatusWarn: '上限接近',
+      instBudgetStatusOver: '予算超過',
+      instBudgetOpsLabel: '一般管理・光熱費',
+      instBudgetEquipLabel: '備品・システム調達',
+      instBudgetLendingLabel: '会員融資実行枠',
+      instSubmitHeading: '機関取引伝票の起票申請',
+      instUnitLabel: '申請部署・ユニット',
+      instTypeLabel: '機関取引区分',
+      instTypeDeposit: '預り金・資金受入',
+      instTypeFee: '手数料・サービス収益',
+      instTypeLending: '会員向け融資実行',
+      instTypeExpense: '機関運営経費支出',
+      instTypePayDebt: '未払金・債務返済',
+      instSubmitBtn: '伝票を申請',
+      instQueueHeading: 'システム検証キュー & 自動仕訳計上',
+      instApprovePostBtn: '承認して仕訳計上',
+      instRejectBtn: '却下',
+      instStatusPending: '承認待ち',
+      instStatusPosted: '仕訳計上済み',
+      instStatusRejected: '却下済み',
+      instAuditTrailHeading: '情報システム監査証跡 (Audit Trail)',
+      instExportAuditBtn: '監査ログCSV出力',
+      instViewReportsBtn: '財務諸表で反映を確認',
+      instEmptyQueue: '機関取引の申請伝票はまだありません。',
+      reportsTitle: '財務諸表自動作成アプリ (SAK ETAP)',
+      reportsDesc: '登録された仕訳データをもとに、損益計算書・株主資本等変動計算書・貸借対照表をリアルタイムで自動生成します。',
+      entityLabel: '事業者名・組織名',
+      periodLabel: '会計期間',
+      exportReportCsvBtn: '財務諸表CSV出力',
+      quickAddBtn: 'クイック仕訳入力',
+      closeQuickAddBtn: '入力フォームを閉じる',
+      openLedgerBtn: '仕訳帳で編集',
+      incomeStatementTitle: '1. 損益計算書',
+      revenuesHeading: '営業収益',
+      expensesHeading: '営業費用',
+      totalRevenueLabel: '収益合計',
+      totalExpenseLabel: '費用合計',
+      netIncomeLabel: '当期純利益',
+      netLossLabel: '当期純損失',
+      equityStatementTitle: '2. 純資産変動計算書',
+      capitalContributedLabel: '元入金・出資金',
+      drawingsLabel: '事業主引出金',
+      endingEquityLabel: '期末純資産残高',
+      balanceSheetTitle: '3. 貸借対照表 (財政状態計算書)',
+      assetsHeading: '資産の部',
+      liabilitiesHeading: '負債の部',
+      equityHeading: '純資産の部',
+      totalAssetsLabel: '資産合計',
+      totalLiabilitiesLabel: '負債合計',
+      totalLiabEquityLabel: '負債・純資産合計',
+      balanceParityOk: '貸借一致（資産 ＝ 負債 ＋ 純資産）',
+      balanceParityDiff: '貸借不一致を検出',
+      noStatementActivity: 'この勘定科目グループにまだ取引がありません。',
       ledgerTitle: '複式簿記 仕訳帳ツール (SAK ETAP)',
       ledgerDesc: '借方・貸方の仕訳を登録し、貸借一致をリアルタイムで確認してCSVで書き出せます。',
       dateLabel: '日付',
@@ -3840,6 +4504,34 @@ export const translations: Record<SupportedLanguage, TranslationBundle> = {
     footer: {
       languagePrefix: '言語:',
       socialLabel: 'SNS・連絡先:',
+    },
+    savePortfolio: {
+      triggerBtn: 'ポートフォリオを保存',
+      savedBadge: '保存済み',
+      modalTitle: 'ポートフォリオの保存とバックアップ',
+      modalSubtitle:
+        'スキル・プロジェクト・経歴・認定証・連絡先・会計データの編集内容はブラウザに自動保存されます。ファイルとして端末に保存・復元することも可能です。',
+      autoSaveNote: 'ローカル自動保存有効',
+      lastSavedLabel: '最終保存:',
+      notSavedYet: '手動スナップショット未作成',
+      saveLocalBtn: '今すぐローカル保存',
+      saveLocalDesc: '現在のすべての編集内容を端末のブラウザストレージに確定保存します。',
+      exportJsonBtn: 'バックアップファイルを保存 (.json)',
+      exportJsonDesc: 'いつでも復元・移行できる完全なポートフォリオデータを書き出します。',
+      importJsonBtn: 'バックアップから復元 (.json)',
+      importJsonDesc: '保存済みの .json バックアップファイルを読み込んでデータを復元します。',
+      exportHtmlBtn: 'オフライン文書を保存 (.html)',
+      exportHtmlDesc: 'インターネット接続なしで閲覧できる独立したHTMLポートフォリオを保存します。',
+      exportPdfBtn: '履歴書・ポートフォリオ (.pdf)',
+      exportPdfDesc: '印刷・オフライン保存に適した A4 PDF ファイルを直接ダウンロードします。',
+      printPdfBtn: '印刷 / PDF保存',
+      statusSavedLocal: 'ポートフォリオをブラウザに保存しました。',
+      statusExportedJson: 'バックアップファイル (.json) を端末に保存しました。',
+      statusExportedHtml: 'オフライン文書 (.html) を端末に保存しました。',
+      statusExportedPdf: '履歴書・ポートフォリオ PDF (.pdf) をダウンロードしました。',
+      statusImportedOk: 'データを復元しました。画面を再読み込みしています...',
+      statusImportError: '無効なファイル形式です。正しい .json ファイルを選択してください。',
+      closeBtn: '閉じる',
     },
   },
 };

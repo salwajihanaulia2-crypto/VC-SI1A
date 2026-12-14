@@ -3,6 +3,7 @@ import { Mail, Phone, Instagram, Linkedin } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 import { useLanguage } from '../context/LanguageContext';
 import { LANGUAGE_OPTIONS } from '../i18n/translations';
+import { SavePortfolioButton } from './SavePortfolioButton';
 import {
   CONTACT_UPDATED_EVENT,
   loadContactChannels,
@@ -128,9 +129,12 @@ export const Footer: React.FC = () => {
               </button>
             ))}
           </div>
-          <span className="font-mono text-[11px] text-[#6E6B62] dark:text-[#8E938B]" dir="ltr">
-            ID · EN · AR · ZH · JA
-          </span>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <SavePortfolioButton variant="footer" />
+            <span className="font-mono text-[11px] text-[#6E6B62] dark:text-[#8E938B]" dir="ltr">
+              ID · EN · AR · ZH · JA
+            </span>
+          </div>
         </div>
       </div>
     </footer>
